@@ -150,7 +150,7 @@ export function App() {
 
       <footer className="rodape">
         Treinador de Carisma v{VERSAO} · código aberto (MIT) — copie, ajuste e use como quiser · <a href="../guia/">guia</a> ·{' '}
-        <a href="https://github.com/inematds/treinador-carisma">GitHub</a> · INEMA.CLUB
+        <a href="https://github.com/linnoff88-dev/treinador-carisma">GitHub</a> · ARCKHÉ AI
       </footer>
     </div>
   );

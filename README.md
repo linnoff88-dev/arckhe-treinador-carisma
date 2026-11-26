@@ -1,6 +1,6 @@
 ï»¿# Treinador de Carisma
 
-[![Treinador de Carisma](guia/assets/banner.jpg)](https://inematds.github.io/treinador-carisma/guia/)
+[![Treinador de Carisma](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,10 +10,10 @@ O Treinador de Carisma êÂ© um app em que vocêÂª treina conversas com u
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/treinador-carisma/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
-**Usar agora (EdiêÂ§êÂ£o Nuvem):** https://inematds.github.io/treinador-carisma/treinar/
-**Guia:** https://inematds.github.io/treinador-carisma/guia/
+**Usar agora (EdiêÂ§êÂ£o Nuvem):** https://linnoff88-dev.github.io/arckhe-/treinar/
+**Guia:** https://linnoff88-dev.github.io/arckhe-/guia/
 
 ## Duas ediêÂ§êÂµes, um nêÂºcleo
 
@@ -27,7 +27,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/treinador-
 ## Rodar no seu PC
 
 ```bash
-git clone https://github.com/inematds/treinador-carisma
+git clone https://github.com/linnoff88-dev/treinador-carisma
 cd treinador-carisma
 deploy/iniciar.sh            # abre em http://127.0.0.1:8787
 ```

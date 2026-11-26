@@ -1,6 +1,6 @@
 # Charisma Coach
 
-[![Charisma Coach](guia/assets/banner-en.jpg)](https://inematds.github.io/treinador-carisma/guia/en/)
+[![Charisma Coach](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Charisma Coach is an app where you practice conversations with an artificial int
 
 ## 📖 Usage guide
 
-https://inematds.github.io/treinador-carisma/guia/en/
+https://linnoff88-dev.github.io/arckhe-/guia/en/
 
 > The app interface is in Portuguese for now.
 
-**Use it now (Cloud Edition):** https://inematds.github.io/treinador-carisma/treinar/
-**Guide:** https://inematds.github.io/treinador-carisma/guia/en/
+**Use it now (Cloud Edition):** https://linnoff88-dev.github.io/arckhe-/treinar/
+**Guide:** https://linnoff88-dev.github.io/arckhe-/guia/en/
 
 ## Two editions, one core
 
@@ -29,7 +29,7 @@ https://inematds.github.io/treinador-carisma/guia/en/
 ## Run it on your PC
 
 ```bash
-git clone https://github.com/inematds/treinador-carisma
+git clone https://github.com/linnoff88-dev/treinador-carisma
 cd treinador-carisma
 deploy/iniciar.sh            # opens at http://127.0.0.1:8787
 ```

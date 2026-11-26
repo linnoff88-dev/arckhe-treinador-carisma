@@ -50,7 +50,7 @@ Frase-guia: *você nêo aprende carisma assistindo; você treina em centenas de 
 | Para quem | qualquer pessoa: abre o link e usa | você, quem tem PC bom ou VPS com GPU |
 | Onde roda | GitHub Pages ou Vercel | PC do usuário (`iniciar.sh` / `docker compose`) ou VPS |
 | IA (cérebro) | API: chave do usuário (BYOK), login OpenRouter (OAuth), ou chave do servidor no Vercel com login e plano; WebLLM no navegador como modo grátis/limitado | **Ollama** (sem API, offline) **ou a assinatura do usuário: Claude, Codex (ChatGPT) ou Gemini**, pelas CLIs logadas no PC (ver 4.5); API opcional |
-| Ouvir (STT) | Whisper no navegador (WebGPU) ou STT da API | faster-whisper / inemavox na GPU, com tempo por palavra |
+| Ouvir (STT) | Whisper no navegador (WebGPU) ou STT da API | faster-whisper / ARCKHÉvox na GPU, com tempo por palavra |
 | Falar (TTS) | voz do navegador ou TTS da API | chatterbox / Piper / Kokoro local |
 | Conversa por voz | **Realtime de provedor** (fala↔fala) ou cadeia STT→LLM→TTS | cadeia local em streaming (VAD → STT → LLM → TTS), interrompível |
 | Avatar em tempo real (futuro) | serviço de avatar interativo por API | modelo de lip-sync local na GPU |
@@ -156,7 +156,7 @@ Palavras/min, pausas (contagem e duraçêo), vícios, proporçêo de fala você 
 ├───────────────── adaptadores NUVEM ─────────────────┬──────────── adaptadores LOCAL ──────────┤
 │ byok (OpenAI/Anthropic/OpenRouter), openrouter-oauth│ ollama                                  │
 │                                                     │ assinatura: claude | codex | gemini CLI │
-│ servidor (Vercel fn, chave sua + login/plano)       │ faster-whisper / inemavox (STT)         │
+│ servidor (Vercel fn, chave sua + login/plano)       │ faster-whisper / ARCKHÉvox (STT)         │
 │ webllm (no navegador, grátis)                       │ chatterbox / Kokoro / Piper (TTS)       │
 │ whisper-web, voz do navegador, TTS/STT de API       │ gateway local de voz (WebSocket)        │
 │ realtime de provedor (fala↔fala)                    │ avatar lip-sync local (GPU)             │
@@ -238,7 +238,7 @@ O app recomenda o modelo pela RAM e pela GPU detectadas. GB10: um modelo só, `-
 
 ## 5. Interface
 
-Conceito: **"sala de ensaio com um treinador"**. Escuro, padrêo INEMA âmbar. A conversa é o centro, sem cara de formulário.
+Conceito: **"sala de ensaio com um treinador"**. Escuro, padrêo ARCKHÉ âmbar. A conversa é o centro, sem cara de formulário.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────┐
@@ -333,10 +333,10 @@ treinador-carisma/
 
 ## 9. Publicaçêo
 
-- Repo `inematds/treinador-carisma`, autor `inematds <inematds@gmail.com>`.
+- Repo `linnoff88-dev/treinador-carisma`, autor `linnoff88-dev <linnoff88-dev@gmail.com>`.
 - GitHub Pages da raiz: Ediçêo Nuvem em `/`, guia em `/guia/` (PT/EN/ES). Vercel quando entrar o login.
 - Ediçêo Local: release no GitHub com `iniciar.sh/.bat` e o compose.
-- Portal inema.club via `atualiza-portal`.
+- Portal ARCKHÉ AI via `atualiza-portal`.
 
 ---
 

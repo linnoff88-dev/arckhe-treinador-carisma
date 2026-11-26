@@ -1,6 +1,6 @@
 # Entrenador de Carisma
 
-[![Entrenador de Carisma](guia/assets/banner-es.jpg)](https://inematds.github.io/treinador-carisma/guia/es/)
+[![Entrenador de Carisma](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ El Entrenador de Carisma es una app en la que practicas conversaciones con una i
 
 ## 📖 Guía de uso
 
-https://inematds.github.io/treinador-carisma/guia/es/
+https://linnoff88-dev.github.io/arckhe-/guia/es/
 
 > La interfaz de la app está en portugués por ahora.
 
-**Usar ahora (Edición Nube):** https://inematds.github.io/treinador-carisma/treinar/
-**Guía:** https://inematds.github.io/treinador-carisma/guia/es/
+**Usar ahora (Edición Nube):** https://linnoff88-dev.github.io/arckhe-/treinar/
+**Guía:** https://linnoff88-dev.github.io/arckhe-/guia/es/
 
 ## Dos ediciones, un núcleo
 
@@ -29,7 +29,7 @@ https://inematds.github.io/treinador-carisma/guia/es/
 ## Ejecutar en tu PC
 
 ```bash
-git clone https://github.com/inematds/treinador-carisma
+git clone https://github.com/linnoff88-dev/treinador-carisma
 cd treinador-carisma
 deploy/iniciar.sh            # se abre en http://127.0.0.1:8787
 ```

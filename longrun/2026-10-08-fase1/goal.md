@@ -4,7 +4,7 @@
 - **Tetos:** tempo 6 h · memória: gateway/serviços em `systemd-run --user --scope -p MemoryMax=8G`
 
 ## Resultado
-Treinador de Carisma 1.0.0: Fase 1 completa nas duas edições (Nuvem estática + Local com gateway), publicada em inematds/treinador-carisma (Pages), com guia PT/EN/ES e card no portal.
+Treinador de Carisma 1.0.0: Fase 1 completa nas duas edições (Nuvem estática + Local com gateway), publicada em linnoff88-dev/treinador-carisma (Pages), com guia PT/EN/ES e card no portal.
 
 ## Critérios de pronto (verificáveis)
 

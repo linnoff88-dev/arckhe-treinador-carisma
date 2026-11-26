@@ -4,7 +4,7 @@ Simulador de conversa com IA (personagem + avaliador + uma correçêo + refazer)
 
 - Dois modos: Carisma (treinador Executivo/Executiva) e Conquista (Homem elegante/Mulher linda); ética do Conquista vira critério de nota.
 - Duas edições (Nuvem e Local) sobre o mesmo núcleo; evoluem juntas.
-- Repo de destino: `inematds/treinador-carisma`, autor `inematds <inematds@gmail.com>`.
+- Repo de destino: `linnoff88-dev/treinador-carisma`, autor `linnoff88-dev <linnoff88-dev@gmail.com>`.
 - Roda no PC (com ou sem API), GitHub Pages, Vercel ou VPS. Front estático primeiro com motor plugável: ollama | assinatura (claude|codex|gemini CLI, só Local) | webllm | byok | openrouter-oauth | servidor | fake.
 - Nenhuma chamada a API paga em build/teste sem autorizaçêo explícita: testes usam o motor `fake` + Ollama local.
 - Ollama no GB10: um modelo carregado, personagem e avaliador em sequência.
