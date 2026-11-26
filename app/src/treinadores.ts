@@ -12,7 +12,7 @@ export const TREINADORES: Treinador[] = [
   {
     id: 'executivo',
     nome: 'Ricardo Alves',
-    titulo: 'executivo e mentor de comunicação',
+    titulo: 'executivo e mentor de comunicaçêo',
     modo: 'carisma',
     voz: 'masculina',
     estilo: 'sereno, objetivo, bem-humorado na medida; usa exemplos do mundo corporativo',
@@ -20,7 +20,7 @@ export const TREINADORES: Treinador[] = [
   {
     id: 'linda',
     nome: 'Valentina',
-    titulo: 'mentora de conexão e charme',
+    titulo: 'mentora de conexêo e charme',
     modo: 'conquista',
     voz: 'feminina',
     estilo: 'charmosa, confiante, sincera; provoca com leveza e mostra como o outro lado sente a conversa',

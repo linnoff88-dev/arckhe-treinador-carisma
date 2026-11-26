@@ -17,13 +17,13 @@ const MODOS: { id: Modo; nome: string; rotulo: string; desc: string }[] = [
     id: 'carisma',
     nome: 'Carisma',
     rotulo: 'trabalho e vida social',
-    desc: 'Liderar, negociar, apresentar, dizer não, dar feedback difícil e fazer networking.',
+    desc: 'Liderar, negociar, apresentar, dizer nêo, dar feedback difícil e fazer networking.',
   },
   {
     id: 'conquista',
     nome: 'Conquista',
-    rotulo: 'atração e relacionamento',
-    desc: 'Puxar conversa, flertar com leveza, ler o interesse do outro, convidar sem pressão e lidar com um "não".',
+    rotulo: 'atraçêo e relacionamento',
+    desc: 'Puxar conversa, flertar com leveza, ler o interesse do outro, convidar sem pressêo e lidar com um "nêo".',
   },
 ];
 
@@ -37,12 +37,12 @@ export function Inicio({ config, rotuloMotor, aoMudar, aoConfigurar, aoComecar }
     <main className="envolve" data-modo={config.modo}>
       <section className="heroi">
         <h1>
-          Carisma não se assiste.
+          Carisma nêo se assiste.
           <br />
           <em>Se ensaia.</em>
         </h1>
         <p>
-          Converse com um(a) treinador(a), entre em cenas reais, receba <b>uma</b> correção por vez e refaça até ficar natural. Por texto ou por voz.
+          Converse com um(a) treinador(a), entre em cenas reais, receba <b>uma</b> correçêo por vez e refaça até ficar natural. Por texto ou por voz.
         </p>
       </section>
 

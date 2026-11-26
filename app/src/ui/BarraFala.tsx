@@ -1,4 +1,4 @@
-// Entrada do usuário: texto ou microfone (gateway Whisper na Edição Local, navegador na Nuvem).
+// Entrada do usuário: texto ou microfone (gateway Whisper na Ediçêo Local, navegador na Nuvem).
 import { useRef, useState } from 'react';
 import { ouvirGateway, ouvirNavegador, pararFala, sttNavegadorDisponivel, type Escuta } from '../voz/voz';
 import type { Fala } from '../tipos';

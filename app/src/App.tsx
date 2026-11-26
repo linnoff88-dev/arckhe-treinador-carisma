@@ -11,7 +11,7 @@ import { Palco } from './ui/Palco';
 import { VERSAO } from './versao';
 import type { EnginesTts } from './voz/vozes';
 
-/** Escolhe o melhor motor do gateway: Ollama com um modelo bom, senão Codex. */
+/** Escolhe o melhor motor do gateway: Ollama com um modelo bom, senêo Codex. */
 function motorDoGateway(s: Saude): Pick<Config, 'gatewayMotor' | 'modelo'> {
   const modelos = s.motores?.ollama?.ok ? (s.motores.ollama.modelos ?? []) : [];
   const preferidos = ['qwen3:30b', 'qwen3.6:35b-a3b', 'qwen3.8:27b', 'qwen2.5:14b', 'llama3.1:8b'];
@@ -48,13 +48,13 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // O motor só muda quando muda o que ele usa (ligar o mãos-livres não pode reiniciar a cena).
+  // O motor só muda quando muda o que ele usa (ligar o mêos-livres nêo pode reiniciar a cena).
   const chaveMotor = JSON.stringify([config.tipo, config.gatewayMotor, config.modelo, config.ollamaUrl, config.chaves, config.modelos]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const motor = useMemo(() => criarMotor(config, setProgressoWebllm), [chaveMotor]);
   const cena = cenaId ? cenaPorId(cenaId) : undefined;
   const falta = motorPronto(config);
-  // Voz e ouvido locais valem para qualquer motor quando o gateway existe (Edição Local).
+  // Voz e ouvido locais valem para qualquer motor quando o gateway existe (Ediçêo Local).
   const vozes: EnginesTts | null = saude?.tts?.ok ? (saude.tts.engines ?? { piper: { ok: true, vozes: saude.tts.vozes } }) : null;
   const sttGateway = !!saude?.stt?.ok;
   const t = treinador(config.treinador);

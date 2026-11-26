@@ -12,7 +12,7 @@ export const COMPETENCIAS: Record<Modo, { id: string; nome: string }[]> = {
   carisma: [
     { id: 'presenca', nome: 'Presença' },
     { id: 'voz-clareza', nome: 'Voz e clareza' },
-    { id: 'conexao', nome: 'Conexão' },
+    { id: 'conexao', nome: 'Conexêo' },
     { id: 'influencia', nome: 'Influência' },
     { id: 'situacoes-dificeis', nome: 'Situações difíceis' },
   ],

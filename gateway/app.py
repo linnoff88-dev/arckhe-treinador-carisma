@@ -1,6 +1,6 @@
-"""Gateway da Edição Local do Treinador de Carisma.
+"""Gateway da Ediçêo Local do Treinador de Carisma.
 
-Contrato: CONTRATOS.md, seção 2. Serve ../treinar/ em / e expõe /api/*.
+Contrato: CONTRATOS.md, seçêo 2. Serve ../treinar/ em / e expõe /api/*.
 Rodar: python3 -m uvicorn app:app --app-dir gateway --host 127.0.0.1 --port 8787
 """
 
@@ -169,7 +169,7 @@ def _cuda() -> bool:
 
 
 def escolher_stt() -> Optional[str]:
-    """TC_STT=whisper|faster_whisper força; auto: whisper na GPU, senão faster-whisper (CPU), senão whisper."""
+    """TC_STT=whisper|faster_whisper força; auto: whisper na GPU, senêo faster-whisper (CPU), senêo whisper."""
     pedido = os.environ.get("TC_STT", "auto")
     if pedido in ("whisper", "faster_whisper"):
         return pedido if _tem(pedido) else None
@@ -339,7 +339,7 @@ async def rodar_cli(nome: str, args: list, entrada: Optional[str], cwd: str) -> 
             stderr=asyncio.subprocess.PIPE,
         )
     except FileNotFoundError:
-        raise GatewayErro(503, f"{nome} não encontrado")
+        raise GatewayErro(503, f"{nome} nêo encontrado")
     try:
         out, err = await asyncio.wait_for(
             proc.communicate(entrada.encode("utf-8") if entrada is not None else None), TIMEOUT_CLI
@@ -357,7 +357,7 @@ async def rodar_cli(nome: str, args: list, entrada: Optional[str], cwd: str) -> 
 async def gerar_codex(pedido: PedidoChat) -> AsyncIterator[str]:
     exe = achar_bin("codex")
     if not exe:
-        raise GatewayErro(503, "codex indisponível (binário não encontrado)")
+        raise GatewayErro(503, "codex indisponível (binário nêo encontrado)")
     async with lock_de("codex"):
         with tempfile.TemporaryDirectory(prefix="tc-codex-cwd-") as cwd, \
                 tempfile.TemporaryDirectory(prefix="tc-codex-out-") as saida:
@@ -370,31 +370,31 @@ async def gerar_codex(pedido: PedidoChat) -> AsyncIterator[str]:
             await rodar_cli("codex", args, montar_prompt(pedido), cwd)
             texto = arq.read_text("utf-8", "replace").strip() if arq.exists() else ""
     if not texto:
-        raise GatewayErro(502, "codex não devolveu resposta")
+        raise GatewayErro(502, "codex nêo devolveu resposta")
     yield texto
 
 
 async def gerar_claude(pedido: PedidoChat) -> AsyncIterator[str]:
     exe = achar_bin("claude")
     if not exe:
-        raise GatewayErro(503, "claude indisponível (binário não encontrado)")
+        raise GatewayErro(503, "claude indisponível (binário nêo encontrado)")
     async with lock_de("claude"):
         with tempfile.TemporaryDirectory(prefix="tc-claude-") as cwd:
-            # --tools "" desliga todas as ferramentas; sem MCP e sem salvar sessão.
+            # --tools "" desliga todas as ferramentas; sem MCP e sem salvar sessêo.
             args = [exe, "-p", "--output-format", "text", "--tools", "",
                     "--strict-mcp-config", "--no-session-persistence"]
             if pedido.modelo:
                 args += ["--model", pedido.modelo]
             texto = (await rodar_cli("claude", args, montar_prompt(pedido), cwd)).strip()
     if not texto:
-        raise GatewayErro(502, "claude não devolveu resposta")
+        raise GatewayErro(502, "claude nêo devolveu resposta")
     yield texto
 
 
 async def gerar_gemini(pedido: PedidoChat) -> AsyncIterator[str]:
     exe = achar_bin("gemini")
     if not exe:
-        raise GatewayErro(503, "gemini indisponível (binário não encontrado)")
+        raise GatewayErro(503, "gemini indisponível (binário nêo encontrado)")
     async with lock_de("gemini"):
         with tempfile.TemporaryDirectory(prefix="tc-gemini-") as cwd:
             args = [exe, "-p", montar_prompt(pedido)]
@@ -402,7 +402,7 @@ async def gerar_gemini(pedido: PedidoChat) -> AsyncIterator[str]:
                 args += ["-m", pedido.modelo]
             texto = (await rodar_cli("gemini", args, None, cwd)).strip()
     if not texto:
-        raise GatewayErro(502, "gemini não devolveu resposta")
+        raise GatewayErro(502, "gemini nêo devolveu resposta")
     yield texto
 
 
@@ -447,7 +447,7 @@ ALUCINACOES = re.compile(
 
 
 def limpar_transcricao(texto: str, rms: float) -> str:
-    """Áudio quase mudo ou frase típica de alucinação vira texto vazio."""
+    """Áudio quase mudo ou frase típica de alucinaçêo vira texto vazio."""
     if rms < 0.004:
         return ""
     return "" if ALUCINACOES.match(texto.strip()) else texto.strip()
@@ -483,7 +483,7 @@ def _transcrever(wav: str, com_palavras: bool = True) -> dict:
 async def converter_wav(origem: str, destino: str) -> None:
     ffmpeg = achar_bin("ffmpeg")
     if not ffmpeg:
-        raise GatewayErro(503, "ffmpeg não encontrado")
+        raise GatewayErro(503, "ffmpeg nêo encontrado")
     proc = await asyncio.create_subprocess_exec(
         ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
         "-i", origem, "-ar", "16000", "-ac", "1", "-f", "wav", destino,
@@ -566,7 +566,7 @@ def _sintetizar_kokoro(nome: str, texto: str, velocidade: float) -> bytes:
         _kokoro["pipe"] = KPipeline(lang_code="p", repo_id="hexgrad/Kokoro-82M", device="cuda" if _cuda() else "cpu")
     partes = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in _kokoro["pipe"](texto, voice=nome, speed=velocidade)]
     if not partes:
-        raise GatewayErro(502, "kokoro não gerou áudio")
+        raise GatewayErro(502, "kokoro nêo gerou áudio")
     return wav_bytes(np.concatenate(partes), 24000)
 
 
@@ -615,7 +615,7 @@ _chatterbox = Chatterbox()
 async def sintetizar(engine: str, nome: str, texto: str, velocidade: float) -> bytes:
     if engine == "kokoro":
         if not _tem("kokoro"):
-            raise GatewayErro(503, "kokoro não instalado")
+            raise GatewayErro(503, "kokoro nêo instalado")
         async with lock_de("tts-kokoro"):
             return await run_in_threadpool(_sintetizar_kokoro, nome, texto, velocidade)
     if engine == "chatterbox":
@@ -627,7 +627,7 @@ async def sintetizar(engine: str, nome: str, texto: str, velocidade: float) -> b
             async with lock_de("tts-chatterbox"):
                 await _chatterbox.falar(ref, texto, saida)
             return saida.read_bytes()
-    # piper: na memória quando o módulo existe, senão o binário
+    # piper: na memória quando o módulo existe, senêo o binário
     if _tem("piper"):
         async with lock_de("tts-piper"):
             return await run_in_threadpool(_sintetizar_piper, nome, texto, velocidade)
@@ -639,12 +639,12 @@ async def sintetizar(engine: str, nome: str, texto: str, velocidade: float) -> b
         saida = Path(d) / "fala.wav"
         await rodar_tts(piper, modelo, texto, saida, d)
         if not saida.is_file() or saida.stat().st_size == 0:
-            raise GatewayErro(502, "piper não gerou áudio")
+            raise GatewayErro(502, "piper nêo gerou áudio")
         return saida.read_bytes()
 
 
 def aquecer() -> None:
-    """Carrega STT e vozes antes do primeiro uso (TC_AQUECER=1), para a 1ª fala não pagar o carregamento."""
+    """Carrega STT e vozes antes do primeiro uso (TC_AQUECER=1), para a 1ª fala nêo pagar o carregamento."""
     try:
         if escolher_stt():
             _carregar_stt()
@@ -677,7 +677,7 @@ async def mesma_origem(request: Request, call_next):
     if origem and request.url.path.startswith("/api/"):
         host = request.headers.get("host", "")
         if urlsplit(origem).netloc != host:
-            return erro(403, "origem não permitida")
+            return erro(403, "origem nêo permitida")
     return await call_next(request)
 
 
@@ -768,7 +768,7 @@ PAGINA_SEM_BUILD = """<!doctype html>
 background:#111;color:#eee}code{background:#222;padding:.1rem .3rem;border-radius:4px}</style>
 </head><body>
 <h1>Treinador de Carisma — gateway local</h1>
-<p>O gateway está no ar (versão {versao}), mas a interface ainda não foi gerada.</p>
+<p>O gateway está no ar (versêo {versao}), mas a interface ainda nêo foi gerada.</p>
 <p>Rode o build do front: <code>cd app &amp;&amp; npm install &amp;&amp; npm run build</code>
 (gera a pasta <code>treinar/</code>) e recarregue esta página.</p>
 <p>Diagnóstico: <a href="/api/health" style="color:#fb3">/api/health</a></p>
@@ -788,7 +788,7 @@ async def estatico(caminho: str):
     raiz = raiz.resolve()
     alvo = (raiz / caminho).resolve()
     if alvo != raiz and raiz not in alvo.parents:
-        return erro(404, "não encontrado")
+        return erro(404, "nêo encontrado")
     if alvo.is_dir():
         alvo = alvo / "index.html"
     if alvo.is_file():

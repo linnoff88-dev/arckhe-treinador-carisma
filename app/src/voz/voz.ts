@@ -1,4 +1,4 @@
-// Voz: ouvir (STT) e falar (TTS). Edição Local usa o gateway (Whisper + Kokoro/Piper);
+// Voz: ouvir (STT) e falar (TTS). Ediçêo Local usa o gateway (Whisper + Kokoro/Piper);
 // Nuvem usa o navegador (Web Speech). Toda fala devolve o volume para animar a boca.
 import { DivisorFrases } from '../sessao/fluxo';
 import { FilaFala, contextoAudio, type VozEscolhida } from './falante';
@@ -27,7 +27,7 @@ export async function falar(texto: string, voz: VozEscolhida, aoVolume: (v: numb
   if (filaAtual === fila) filaAtual = null;
 }
 
-/** Abre uma fila para frases que ainda vão chegar (personagem em streaming). */
+/** Abre uma fila para frases que ainda vêo chegar (personagem em streaming). */
 export function abrirFila(voz: VozEscolhida, aoVolume: (v: number) => void, aoFrase?: (i: number, f: string) => void): FilaFala {
   pararFala();
   filaAtual = new FilaFala(voz, aoVolume, aoFrase);
@@ -43,7 +43,7 @@ export function liberarAudio() {
 
 export interface Escuta {
   parar(): void;
-  /** resolve com o texto final e a duração da fala */
+  /** resolve com o texto final e a duraçêo da fala */
   resultado: Promise<{ texto: string; duracao_s: number }>;
 }
 
@@ -107,7 +107,7 @@ export function ouvirGateway(aoVolume: (v: number) => void): Escuta {
     const fd = new FormData();
     fd.append('audio', new Blob(partes, { type: rec.mimeType || 'audio/webm' }), 'fala.webm');
     const r = await fetch('api/stt', { method: 'POST', body: fd });
-    if (!r.ok) throw new Error(`transcrição falhou (HTTP ${r.status})`);
+    if (!r.ok) throw new Error(`transcriçêo falhou (HTTP ${r.status})`);
     const d = (await r.json()) as { texto: string; palavras?: { ini: number; fim: number }[] };
     const p = d.palavras ?? [];
     const duracao_s = p.length ? p[p.length - 1].fim - p[0].ini : 0;
@@ -117,8 +117,8 @@ export function ouvirGateway(aoVolume: (v: number) => void): Escuta {
 }
 
 /**
- * Mãos-livres no navegador (Edição Nuvem): escuta contínua do Web Speech. Sua vez acaba
- * depois de `silencioMs` sem palavra nova. Sem interrupção: o navegador ouviria a própria voz.
+ * Mêos-livres no navegador (Ediçêo Nuvem): escuta contínua do Web Speech. Sua vez acaba
+ * depois de `silencioMs` sem palavra nova. Sem interrupçêo: o navegador ouviria a própria voz.
  */
 export function escutaContinuaNavegador(
   aoFalar: (f: { texto: string; duracao_s: number; inicio: number }) => void,

@@ -153,7 +153,7 @@ export class FilaFala {
       };
       u.onend = fim;
       u.onerror = fim;
-      // alguns navegadores não disparam onend: teto pelo tamanho do texto
+      // alguns navegadores nêo disparam onend: teto pelo tamanho do texto
       setTimeout(fim, 1500 + texto.length * 120);
       speechSynthesis.speak(u);
     });

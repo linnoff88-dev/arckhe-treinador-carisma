@@ -1,9 +1,9 @@
-// Microfone contínuo (modo mãos-livres da Edição Local): capta PCM, detecta a fala (VAD),
+// Microfone contínuo (modo mêos-livres da Ediçêo Local): capta PCM, detecta a fala (VAD),
 // fecha trechos nas pausas e manda cada trecho ao Whisper do gateway enquanto você ainda fala.
 import { DetectorFala, type OpcoesVad } from './vad';
 
 const TAXA = 16000;
-const PRE_ROLL_MS = 300; // guarda um pouco antes do início para não cortar a 1ª sílaba
+const PRE_ROLL_MS = 300; // guarda um pouco antes do início para nêo cortar a 1ª sílaba
 
 export interface FalaOuvida {
   texto: string;
@@ -18,7 +18,7 @@ export interface FalaOuvida {
 export interface EventosMicrofone {
   /** você começou a falar (para interromper o personagem) */
   aoComecar?: () => void;
-  /** volume 0..1 para animar o botão */
+  /** volume 0..1 para animar o botêo */
   aoVolume?: (v: number) => void;
   /** texto parcial (trechos já transcritos) */
   aoParcial?: (t: string) => void;
@@ -76,7 +76,7 @@ async function transcrever(audio: Float32Array): Promise<string> {
   fd.append('audio', wav16(audio), 'trecho.wav');
   fd.append('palavras', 'false');
   const r = await fetch('api/stt', { method: 'POST', body: fd });
-  if (!r.ok) throw new Error(`transcrição falhou (HTTP ${r.status})`);
+  if (!r.ok) throw new Error(`transcriçêo falhou (HTTP ${r.status})`);
   return ((await r.json()) as { texto: string }).texto.trim();
 }
 

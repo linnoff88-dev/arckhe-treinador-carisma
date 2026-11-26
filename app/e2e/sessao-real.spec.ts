@@ -1,4 +1,4 @@
-// Sessão real gravada (evidência da Fase 2): gateway + Ollama de verdade + microfone falso, mãos-livres.
+// Sessêo real gravada (evidência da Fase 2): gateway + Ollama de verdade + microfone falso, mêos-livres.
 // Rodar: E2E_GATEWAY=http://127.0.0.1:8787 E2E_MODELO=qwen3:30b npx playwright test --project sessao-real
 import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 test.describe.configure({ timeout: 240_000 });
 
-test('sessão real: duas trocas por voz com o modelo local, latência medida no navegador', async ({ page }, info) => {
+test('sessêo real: duas trocas por voz com o modelo local, latência medida no navegador', async ({ page }, info) => {
   const modelo = process.env.E2E_MODELO ?? 'qwen3:30b';
   page.on('pageerror', (e) => {
     throw e;

@@ -64,7 +64,7 @@ export async function exportar(): Promise<string> {
 
 export async function importar(txt: string): Promise<number> {
   const d = JSON.parse(txt);
-  if (d.app !== 'treinador-carisma' || !Array.isArray(d.registros)) throw new Error('arquivo não é do Treinador de Carisma');
+  if (d.app !== 'treinador-carisma' || !Array.isArray(d.registros)) throw new Error('arquivo nêo é do Treinador de Carisma');
   memoria = d.registros as Registro[];
   await set(CHAVE, memoria);
   return memoria.length;

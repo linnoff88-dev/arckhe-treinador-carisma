@@ -18,7 +18,7 @@ function hash(s: string): number {
 
 /**
  * Voz do gateway (`engine:voz`) para uma pessoa, ou null quando nenhuma voz local serve
- * (o app então usa a voz do navegador). `chave` = id do treinador ou nome do personagem.
+ * (o app entêo usa a voz do navegador). `chave` = id do treinador ou nome do personagem.
  */
 export function vozDaPessoa(genero: Genero, chave: string, engines: EnginesTts = PADRAO): string | null {
   if (engines.chatterbox?.ok && engines.chatterbox.vozes?.includes(chave)) return `chatterbox:${chave}`;
@@ -31,7 +31,7 @@ export function vozDaPessoa(genero: Genero, chave: string, engines: EnginesTts =
   return null;
 }
 
-/** Voz pronta para a fila de fala: gateway quando há voz local adequada, senão navegador. */
+/** Voz pronta para a fila de fala: gateway quando há voz local adequada, senêo navegador. */
 export function escolherVoz(genero: Genero, chave: string, engines: EnginesTts | null): { gateway: string | null; genero: Genero } {
   return { gateway: engines ? vozDaPessoa(genero, chave, engines) : null, genero };
 }

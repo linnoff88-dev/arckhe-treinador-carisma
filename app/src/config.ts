@@ -1,5 +1,5 @@
 import type { EnginesTts } from './voz/vozes';
-// Configuração do motor e da voz (preferência deste navegador) + detecção da edição.
+// Configuraçêo do motor e da voz (preferência deste navegador) + detecçêo da ediçêo.
 import { motorFake } from './motor/fake';
 import { motorAnthropic, motorCompativelOpenAI, motorGateway, motorOllamaDireto, motorWebLLM } from './motor/motores';
 import type { Motor } from './motor/tipos';
@@ -15,7 +15,7 @@ export interface Config {
   chaves: { openai: string; anthropic: string; openrouter: string };
   modelos: { openai: string; anthropic: string; openrouter: string; webllm: string };
   vozAuto: boolean;
-  /** conversa contínua: microfone aberto, sem botão */
+  /** conversa contínua: microfone aberto, sem botêo */
   maosLivres: boolean;
   /** o treinador pausa sozinho quando a conversa desanda */
   pausaAuto: boolean;
@@ -70,7 +70,7 @@ export interface Saude {
   tts?: { ok: boolean; engine?: string; vozes?: string[]; engines?: EnginesTts };
 }
 
-/** Edição Local = existe gateway na mesma origem. */
+/** Ediçêo Local = existe gateway na mesma origem. */
 export async function detectarGateway(): Promise<Saude | null> {
   try {
     const r = await fetch('api/health', { signal: AbortSignal.timeout(3500) });

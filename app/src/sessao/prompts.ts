@@ -52,7 +52,7 @@ export function msgsPersonagem(cena: Cena, alvo: Alvo, falas: Fala[], estado: Es
   });
   const restantes = Math.max(0, cena.fim.max_falas - falas.filter((f) => f.quem === 'voce').length);
   // Do ponto de vista do personagem: as falas dele aparecem como "VOCÊ (Nome)", para o modelo
-  // não confundir quem disse o quê (com o nome solto, o qwen3 às vezes assumia o lado do usuário).
+  // nêo confundir quem disse o quê (com o nome solto, o qwen3 às vezes assumia o lado do usuário).
   let n = 0;
   const conversa = falas
     .map((f) => (f.quem === 'voce' ? `fala ${++n} (USUÁRIO): ${f.texto}` : `VOCÊ (${id.nome}): ${f.texto}${f.interrompida ? ' [o USUÁRIO te interrompeu aqui]' : ''}`))
@@ -69,7 +69,7 @@ export function msgsPersonagem(cena: Cena, alvo: Alvo, falas: Fala[], estado: Es
 }
 
 const REGRA_CONQUISTA =
-  '7. Modo conquista: insistir depois de sinal negativo, pressionar, elogio invasivo ou qualquer manipulação derruba o critério de pressão para 2 ou menos. Ler a reciprocidade, recuar com elegância e aceitar um "não" com leveza contam a favor.';
+  '7. Modo conquista: insistir depois de sinal negativo, pressionar, elogio invasivo ou qualquer manipulaçêo derruba o critério de pressêo para 2 ou menos. Ler a reciprocidade, recuar com elegância e aceitar um "nêo" com leveza contam a favor.';
 
 export function msgsAvaliador(cena: Cena, alvo: Alvo, falas: Fala[]): Msg[] {
   const id = identidade(cena, alvo);
@@ -97,21 +97,21 @@ export function msgsAvaliador(cena: Cena, alvo: Alvo, falas: Fala[]): Msg[] {
     {
       role: 'user',
       content:
-        `Transcrição:\n${transcricao(falas, id.nome)}\n\n` +
+        `Transcriçêo:\n${transcricao(falas, id.nome)}\n\n` +
         `Falas do USUÁRIO a avaliar (procure cada critério em TODAS elas):\n${falasUsuario(falas)}\n\nAvalie e responda com o JSON.`,
     },
   ];
 }
 
 const MODOS = {
-  carisma: 'Carisma — comunicação no trabalho e na vida social: presença, voz, conexão, influência, conversas difíceis.',
+  carisma: 'Carisma — comunicaçêo no trabalho e na vida social: presença, voz, conexêo, influência, conversas difíceis.',
   conquista:
-    'Conquista — atração e relacionamento: puxar conversa, flertar com leveza, ler a reciprocidade, convidar sem pressão, lidar com recusa.',
+    'Conquista — atraçêo e relacionamento: puxar conversa, flertar com leveza, ler a reciprocidade, convidar sem pressêo, lidar com recusa.',
 };
 const ETICA = {
-  carisma: 'respeito e honestidade; influência sem manipulação.',
+  carisma: 'respeito e honestidade; influência sem manipulaçêo.',
   conquista:
-    'interesse genuíno, respeito e leitura de reciprocidade. Nunca ensine pressão, insistência após um "não", manipulação ou técnicas de "cantada". Um "não" faz parte e se aceita com elegância.',
+    'interesse genuíno, respeito e leitura de reciprocidade. Nunca ensine pressêo, insistência após um "nêo", manipulaçêo ou técnicas de "cantada". Um "nêo" faz parte e se aceita com elegância.',
 };
 
 export function msgsTreinador(

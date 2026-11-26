@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // E2E com o motor fake (sem rede). Usa o build em ../treinar servido pelo `vite preview`.
-// Com E2E_GATEWAY=http://127.0.0.1:8787 roda também o mãos-livres contra o gateway local
+// Com E2E_GATEWAY=http://127.0.0.1:8787 roda também o mêos-livres contra o gateway local
 // (Whisper + voz de verdade, microfone falso do Chromium tocando um WAV gerado na hora).
 const porta = Number(process.env.E2E_PORTA ?? 4179);
 const gateway = process.env.E2E_GATEWAY;

@@ -1,5 +1,5 @@
-// Palco de uma cena: briefing do treinador → conversa com o personagem → pausa → uma correção → refazer.
-// Conversa contínua (mãos-livres): microfone aberto, resposta em streaming frase a frase, interrupção.
+// Palco de uma cena: briefing do treinador → conversa com o personagem → pausa → uma correçêo → refazer.
+// Conversa contínua (mêos-livres): microfone aberto, resposta em streaming frase a frase, interrupçêo.
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { nomeCompetencia } from '../cenas/cenas';
 import type { Config } from '../config';
@@ -54,12 +54,12 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
   const geracao = useRef<AbortController | null>(null);
   const fimPersonagem = useRef<number | null>(null);
   const ocupado = useRef(false);
-  /** número do turno atual; uma interrupção abre outro e o turno velho não mexe mais no estado */
+  /** número do turno atual; uma interrupçêo abre outro e o turno velho nêo mexe mais no estado */
   const turno = useRef(0);
   const pers = sessao.id;
   const vozTreinador = escolherVoz(t.voz, t.id, vozes);
   const vozPersonagem = escolherVoz(pers.voz, pers.nome, vozes);
-  // mãos-livres: Whisper do gateway (com interrupção) ou reconhecimento do navegador (sem interrupção)
+  // mêos-livres: Whisper do gateway (com interrupçêo) ou reconhecimento do navegador (sem interrupçêo)
   const podeMaosLivres = sttGateway || sttNavegadorDisponivel();
   const maosLivres = config.maosLivres && podeMaosLivres;
 
@@ -118,7 +118,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
     await dizer('treinador', abertura + fala.replace(/^Pausa\. /, motivo ? '' : 'Pausa. '));
   };
 
-  /** Sua fala (digitada, pelo botão do microfone ou mãos-livres) → personagem responde em streaming. */
+  /** Sua fala (digitada, pelo botêo do microfone ou mêos-livres) → personagem responde em streaming. */
   const enviar = async (texto: string, voz?: Fala['voz'], fimSom?: number) => {
     if (ocupado.current) return;
     ocupado.current = true;
@@ -203,7 +203,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
     render();
   }, [sessao]);
 
-  // Microfone contínuo enquanto a cena roda no modo mãos-livres.
+  // Microfone contínuo enquanto a cena roda no modo mêos-livres.
   const emCenaAtiva = sessao.fase === 'cena' && !sessao.acabou;
   const enviarRef = useRef(enviar);
   enviarRef.current = enviar;
@@ -230,7 +230,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
         aoFalar,
         aoErro: (e) => setErro(e.message),
       });
-      // enquanto o personagem fala, o limiar sobe (o eco que escapa do cancelamento não dispara)
+      // enquanto o personagem fala, o limiar sobe (o eco que escapa do cancelamento nêo dispara)
       const iv = setInterval(() => (mic.vad.sensibilidade = fila.current?.falando ? 2.2 : 1), 100);
       mic.ligar().catch((e) => setErro(`microfone: ${(e as Error).message}`));
       setEstadoVoz((v) => (v === 'parado' ? 'ouvindo' : v));
@@ -246,7 +246,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
       esc.parar();
     };
   }, [maosLivres, emCenaAtiva, sttGateway, interromper]);
-  // No navegador não há interrupção: só escuta quando o personagem não está pensando nem falando.
+  // No navegador nêo há interrupçêo: só escuta quando o personagem nêo está pensando nem falando.
   const escutaNavegador = useRef<{ pausar(p: boolean): void } | null>(null);
   useEffect(() => escutaNavegador.current?.pausar(estadoVoz !== 'ouvindo'), [estadoVoz]);
 
@@ -260,7 +260,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
       setEstadoVoz('falando');
       await dizer('personagem', primeira.texto);
       aposPersonagemFalar();
-    } else setLegenda({ quem: 'Você começa', texto: 'De novo, agora com a correção.' });
+    } else setLegenda({ quem: 'Você começa', texto: 'De novo, agora com a correçêo.' });
     setEstadoVoz(maosLivres ? 'ouvindo' : 'parado');
   };
 
@@ -296,7 +296,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
             ) : (
               <>
                 <Rosto id={pers.rosto} tamanho={210} boca={boca} expressao={expressao} falando={boca > 0.05} />
-                <div className="termometro" title={`Conexão: ${nivelConexao}%`} aria-label={`Conexão ${nivelConexao}%`}>
+                <div className="termometro" title={`Conexêo: ${nivelConexao}%`} aria-label={`Conexêo ${nivelConexao}%`}>
                   <i style={{ height: `${nivelConexao}%` }} />
                 </div>
               </>
@@ -344,7 +344,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
                 <BarraFala aoEnviar={(txt, v) => enviar(txt, v)} desabilitado={pensando || sessao.acabou} sttGateway={sttGateway} placeholder={`Fale com ${pers.nome}…`} />
               )}
               <div className="linha" style={{ justifyContent: 'space-between', marginTop: 8, gap: 8, flexWrap: 'wrap' }}>
-                <label className="dica alternar" title={podeMaosLivres ? 'Microfone aberto o tempo todo, sem botão' : 'Este navegador não reconhece voz'}>
+                <label className="dica alternar" title={podeMaosLivres ? 'Microfone aberto o tempo todo, sem botêo' : 'Este navegador nêo reconhece voz'}>
                   <input
                     type="checkbox"
                     checked={maosLivres}
@@ -355,7 +355,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
                     }}
                     data-testid="alternar-maos-livres"
                   />{' '}
-                  Conversa contínua (mãos-livres)
+                  Conversa contínua (mêos-livres)
                 </label>
                 <button className="btn" onClick={() => pausar(null)} disabled={pensando || sessao.falasUsuario === 0}>
                   ⏸ Pausa: me avalie
@@ -378,7 +378,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
 
         <div className="bloco" style={{ marginTop: 14 }}>
           <div className="bloco-titulo">
-            <h2>Transcrição</h2>
+            <h2>Transcriçêo</h2>
             <button className="btn fantasma" onClick={aoSair}>
               ← Voltar ao painel
             </button>
@@ -413,7 +413,7 @@ export function Palco({ cena, config, motor, vozes, sttGateway, aoSair, aoRegist
             {av ? (
               <>
                 <div className="linha" style={{ justifyContent: 'space-between' }}>
-                  <span className="rotulo dica">Uma correção</span>
+                  <span className="rotulo dica">Uma correçêo</span>
                   <span className="nota-grande" data-testid="nota-geral">
                     {av.nota_geral.toFixed(1)}
                   </span>

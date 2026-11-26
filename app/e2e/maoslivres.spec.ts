@@ -1,5 +1,5 @@
-// Mãos-livres contra o gateway local: microfone falso do Chromium + Whisper + voz de verdade.
-// Cérebro fake (?motor=fake) para o teste não depender do modelo. Rodar com E2E_GATEWAY.
+// Mêos-livres contra o gateway local: microfone falso do Chromium + Whisper + voz de verdade.
+// Cérebro fake (?motor=fake) para o teste nêo depender do modelo. Rodar com E2E_GATEWAY.
 import { expect, test, type Page } from '@playwright/test';
 
 test.describe.configure({ timeout: 120_000 });
@@ -39,6 +39,6 @@ test('interrompe: falar por cima corta o personagem', async ({ page }) => {
   await expect(page.locator('.balao.eu').first()).toContainText(/conta mais/i, { timeout: 45_000 });
   await expect(page.getByText('Você interrompeu')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.balao.eu').filter({ hasText: /espera|completar/i })).toBeVisible({ timeout: 30_000 });
-  // a fala longa do personagem foi cortada: não chegou à última frase
+  // a fala longa do personagem foi cortada: nêo chegou à última frase
   await expect(page.locator('.balao.personagem').filter({ hasText: 'ninguém decide nada' })).toHaveCount(0);
 });

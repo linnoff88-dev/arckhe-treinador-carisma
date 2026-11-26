@@ -1,4 +1,4 @@
-// Máquina de estados de uma cena: briefing → cena → avaliando → correção → (refazer) …
+// Máquina de estados de uma cena: briefing → cena → avaliando → correçêo → (refazer) …
 import { juntar, type Motor } from '../motor/tipos';
 import type { Alvo, Avaliacao, Cena, EstadoPersonagem, Fala, SaidaPersonagem, Tentativa } from '../tipos';
 import { DivisorFrases, LeitorFala } from './fluxo';
@@ -7,7 +7,7 @@ import { conexao, expressaoDoEstado, extrairJson, validarAvaliacao, validarPerso
 
 export type Fase = 'briefing' | 'cena' | 'avaliando' | 'correcao';
 
-/** Chama o motor pedindo JSON; 1 nova tentativa com o erro; senão lança. */
+/** Chama o motor pedindo JSON; 1 nova tentativa com o erro; senêo lança. */
 export async function pedirJson<T>(motor: Motor, msgs: Parameters<Motor['chat']>[0], validar: (b: unknown) => T, temperatura: number, pensar = false): Promise<T> {
   let erro = '';
   for (let i = 0; i < 2; i++) {
@@ -125,7 +125,7 @@ export class Sessao {
     let saida: SaidaPersonagem;
     try {
       saida = validarPersonagem(extrairJson(leitor.json), this.estado);
-      if (dito) saida.fala = dito; // o que foi dito em voz é o que vale na transcrição
+      if (dito) saida.fala = dito; // o que foi dito em voz é o que vale na transcriçêo
     } catch {
       if (dito) saida = this.saidaParcial(dito);
       else {
@@ -143,7 +143,7 @@ export class Sessao {
   }
 
   private registrarUsuario(texto: string, voz?: Fala['voz']) {
-    if (this.fase !== 'cena') throw new Error('a cena não está em andamento');
+    if (this.fase !== 'cena') throw new Error('a cena nêo está em andamento');
     const t = texto.trim();
     if (!t) throw new Error('fala vazia');
     this.atual.falas.push({ quem: 'voce', texto: t, voz });
@@ -175,13 +175,13 @@ export class Sessao {
 
   /**
    * Pausa automática: o treinador entra quando a conversa está desandando
-   * (paciência no fim ou conexão caindo forte numa fala só). Devolve o motivo ou null.
+   * (paciência no fim ou conexêo caindo forte numa fala só). Devolve o motivo ou null.
    */
   alertaPausa(): string | null {
     if (this.fase !== 'cena' || this.atual.resultado !== null) return null;
     if (this.estado.paciencia <= 2) return 'a paciência está acabando';
     const queda = conexao(this.anterior) - conexao(this.estado);
-    if (queda >= 20) return `a conexão caiu ${queda} pontos nessa fala`;
+    if (queda >= 20) return `a conexêo caiu ${queda} pontos nessa fala`;
     return null;
   }
 
@@ -195,7 +195,7 @@ export class Sessao {
       this.atual.avaliacao = a;
       return a;
     } catch (e) {
-      this.erro = `Sem avaliação desta vez: ${(e as Error).message}`;
+      this.erro = `Sem avaliaçêo desta vez: ${(e as Error).message}`;
       this.atual.avaliacao = null;
       return null;
     } finally {
@@ -220,7 +220,7 @@ export class Sessao {
   /** Texto que o treinador fala na pausa (sem chamada extra ao modelo). */
   falaDaCorrecao(nomeTreinador: string): string {
     const a = this.atual.avaliacao;
-    if (!a) return `Pausa. ${this.erro ?? 'Não consegui avaliar agora.'} Quer tentar de novo?`;
+    if (!a) return `Pausa. ${this.erro ?? 'Nêo consegui avaliar agora.'} Quer tentar de novo?`;
     const cmp = this.comparacao();
     const melhor = cmp.filter((c) => c.antes !== null && c.agora !== null).sort((x, y) => y.agora! - y.antes! - (x.agora! - x.antes!))[0];
     const evolucao =

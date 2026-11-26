@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('ciclo completo no modo Carisma: cena → pausa → correção → refazer → comparação', async ({ page }) => {
+test('ciclo completo no modo Carisma: cena → pausa → correçêo → refazer → comparaçêo', async ({ page }) => {
   await page.goto('?motor=fake');
   await expect(page.getByRole('heading', { name: /Se ensaia/ })).toBeVisible();
   await page.getByRole('button', { name: /Carisma/ }).first().click();
@@ -62,10 +62,10 @@ test('modo Conquista: escolhe treinador(a), quem aborda e troca a variante', asy
   await expect(page.getByText(/Puxe a conversa/)).toBeVisible();
 });
 
-test('configuração mostra os motores da Edição Nuvem', async ({ page }) => {
+test('configuraçêo mostra os motores da Ediçêo Nuvem', async ({ page }) => {
   await page.goto('?motor=fake');
   await page.getByRole('button', { name: 'Configurar IA' }).click();
-  for (const nome of ['Ollama direto', 'No navegador (grátis)', 'OpenRouter (sua conta)', 'OpenAI (sua chave)', 'Anthropic (sua chave)', 'Demonstração']) {
+  for (const nome of ['Ollama direto', 'No navegador (grátis)', 'OpenRouter (sua conta)', 'OpenAI (sua chave)', 'Anthropic (sua chave)', 'Demonstraçêo']) {
     await expect(page.getByRole('button', { name: new RegExp(nome.replace(/[()]/g, '\\$&')) })).toBeVisible();
   }
   await page.getByRole('button', { name: /OpenRouter/ }).click();

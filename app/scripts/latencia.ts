@@ -1,4 +1,4 @@
-// Latência da conversa por voz na Edição Local: do fim da sua fala até a 1ª frase do personagem soar.
+// Latência da conversa por voz na Ediçêo Local: do fim da sua fala até a 1ª frase do personagem soar.
 // Mede STT (Whisper) + modelo até a 1ª frase da "fala" (streaming) + TTS dessa frase, pelo gateway.
 // Uso: npx vite-node scripts/latencia.ts -- --gateway http://127.0.0.1:8787 --modelo qwen3:30b [--rodadas 8] [--motor ollama]
 import { CENAS } from '../src/cenas/cenas';
@@ -37,7 +37,7 @@ const pct = (xs: number[], p: number) => {
 
 const linhas: { cena: string; stt: number; modelo: number; tts: number; total: number; frase: string }[] = [];
 console.log(`Latência com ${motor.rotulo} — ${rodadas} rodadas\n`);
-// aquece o modelo (a 1ª chamada carrega os pesos; não entra na conta)
+// aquece o modelo (a 1ª chamada carrega os pesos; nêo entra na conta)
 for await (const _ of motor.chat([{ role: 'user', content: 'Diga só: ok' }], { temperatura: 0 })) void _;
 
 for (let i = 0; i < rodadas; i++) {
@@ -45,7 +45,7 @@ for (let i = 0; i < rodadas; i++) {
   const id = identidade(cena, 'mulher');
   const frase = cena.calibracao.nota_8;
   // 1) a "sua fala" vira áudio (fora da conta) e volta a texto pelo Whisper.
-  // Como no mãos-livres, os trechos separados por pausa já foram transcritos enquanto você falava:
+  // Como no mêos-livres, os trechos separados por pausa já foram transcritos enquanto você falava:
   // depois do silêncio final só falta o último trecho.
   const trechos = inteira ? [frase] : frase.split(/(?<=[.!?…])\s+/).filter((x) => x.trim());
   const textos: string[] = [];
@@ -87,7 +87,7 @@ for (let i = 0; i < rodadas; i++) {
     ctrl.abort();
   }
   const tModelo = performance.now() - t;
-  if (!primeira) throw new Error(`cena ${cena.id}: o modelo não devolveu "fala"`);
+  if (!primeira) throw new Error(`cena ${cena.id}: o modelo nêo devolveu "fala"`);
 
   // 3) voz da 1ª frase
   t = performance.now();
@@ -105,6 +105,6 @@ const p50 = pct(tot, 50);
 const p95 = pct(tot, 95);
 const media = (k: 'stt' | 'modelo' | 'tts') => Math.round(linhas.reduce((s, l) => s + l[k], 0) / linhas.length);
 console.log(`\np50 ${Math.round(p50)} ms · p95 ${Math.round(p95)} ms · médias: stt ${media('stt')} · modelo ${media('modelo')} · voz ${media('tts')}`);
-console.log(`(fora da conta: a espera de ${silencio} ms de silêncio que marca o fim da sua fala; no app o último trecho começa a ser transcrito aos 350 ms, então parte do STT corre durante essa espera)`);
+console.log(`(fora da conta: a espera de ${silencio} ms de silêncio que marca o fim da sua fala; no app o último trecho começa a ser transcrito aos 350 ms, entêo parte do STT corre durante essa espera)`);
 console.log(p50 < alvo ? `OK: p50 abaixo de ${alvo} ms` : `ACIMA DO ALVO: p50 ≥ ${alvo} ms`);
 process.exit(p50 < alvo ? 0 : 1);

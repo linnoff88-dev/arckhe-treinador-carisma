@@ -31,7 +31,7 @@ describe('cenas', () => {
     expect(CENAS.filter((c) => c.modo === 'carisma')).toHaveLength(10);
     expect(CENAS.filter((c) => c.modo === 'conquista')).toHaveLength(6);
   });
-  it('toda cena tem critérios e calibração', () => {
+  it('toda cena tem critérios e calibraçêo', () => {
     for (const c of CENAS) {
       expect(c.criterios.length).toBeGreaterThanOrEqual(3);
       expect(c.calibracao.nota_3).toBeTruthy();
@@ -49,19 +49,19 @@ describe('prompts', () => {
   it('preenche variáveis', () => {
     expect(preencher('oi {{a}} e {{b}}', { a: '1' })).toBe('oi 1 e ');
   });
-  it('personagem leva cena, estado e transcrição numerada', () => {
+  it('personagem leva cena, estado e transcriçêo numerada', () => {
     const msgs = msgsPersonagem(cena, 'mulher', [{ quem: 'voce', texto: 'Oi Marcos' }], cena.personagem.estado_inicial);
     expect(msgs[0].content).toMatch(/^PAPEL: personagem/);
     expect(msgs[0].content).toContain(cena.contexto);
     expect(msgs[1].content).toContain('fala 1 (USUÁRIO): Oi Marcos');
     expect(msgs[1].content).toContain('"abertura"');
   });
-  it('avaliador lista ids dos critérios e a calibração', () => {
+  it('avaliador lista ids dos critérios e a calibraçêo', () => {
     const msgs = msgsAvaliador(cena, 'mulher', [{ quem: 'voce', texto: 'x' }]);
     expect(msgs[0].content).toContain(`CRITERIOS_IDS: ${cena.criterios.map((c) => c.id).join(',')}`);
     expect(msgs[0].content).toContain(cena.calibracao.nota_8);
   });
-  it('avaliador do modo conquista leva a regra de pressão', () => {
+  it('avaliador do modo conquista leva a regra de pressêo', () => {
     expect(msgsAvaliador(conquista, 'homem', [])[0].content).toMatch(/insistir depois de sinal negativo/);
     expect(msgsAvaliador(cena, 'homem', [])[0].content).not.toMatch(/Modo conquista/);
   });
@@ -70,7 +70,7 @@ describe('prompts', () => {
     const s = msgsTreinador(t, CENAS, '', [])[0].content;
     expect(s).toContain(conquista.id);
     expect(s).not.toContain('feedback-atraso');
-    expect(s).toMatch(/NÃO interpreta personagens/);
+    expect(s).toMatch(/NêO interpreta personagens/);
   });
   it('extrai cena proposta pelo treinador', () => {
     expect(cenaProposta('Vamos lá.\n[[cena:dizer-nao]]')).toEqual({ limpo: 'Vamos lá.', cena: 'dizer-nao' });
@@ -78,13 +78,13 @@ describe('prompts', () => {
   });
 });
 
-describe('validação', () => {
+describe('validaçêo', () => {
   it('extrai JSON de cerca de código e texto em volta', () => {
     expect(extrairJson('aqui:\n```json\n{"a":1}\n```')).toEqual({ a: 1 });
     expect(extrairJson('blá {"a":{"b":2}} fim')).toEqual({ a: { b: 2 } });
     expect(() => extrairJson('sem json')).toThrow();
   });
-  it('personagem: limita estado 0-10 e deduz expressão', () => {
+  it('personagem: limita estado 0-10 e deduz expressêo', () => {
     const s = validarPersonagem({ fala: 'oi', estado: { abertura: 14, paciencia: -3, confianca: 'x' } }, { abertura: 5, paciencia: 5, confianca: 5 });
     expect(s.estado).toEqual({ abertura: 10, paciencia: 0, confianca: 5 });
     expect(s.expressao).toBe('irritado');
@@ -111,11 +111,11 @@ describe('validação', () => {
   it('avaliador: critério faltando é inválido', () => {
     expect(() => validarAvaliacao({ notas: {}, evidencias: {}, correcao_unica: 'x' }, cena)).toThrow(/sem nota/);
   });
-  it('avaliador: sem correção é inválido', () => {
+  it('avaliador: sem correçêo é inválido', () => {
     const notas = Object.fromEntries(cena.criterios.map((c) => [c.id, 3]));
     expect(() => validarAvaliacao({ notas, evidencias: {} }, cena)).toThrow(/correcao_unica/);
   });
-  it('conexão e expressão acompanham o estado', () => {
+  it('conexêo e expressêo acompanham o estado', () => {
     expect(conexao({ abertura: 10, paciencia: 10, confianca: 10 })).toBe(100);
     expect(expressaoDoEstado({ abertura: 9, paciencia: 8, confianca: 9 })).toBe('sorrindo');
     expect(expressaoDoEstado({ abertura: 2, paciencia: 6, confianca: 3 })).toBe('fechado');
@@ -124,7 +124,7 @@ describe('validação', () => {
 
 describe('pedirJson', () => {
   it('tenta de novo uma vez quando o JSON vem quebrado', async () => {
-    const m = motorRoteiro(['não é json', '{"fala":"oi"}']);
+    const m = motorRoteiro(['nêo é json', '{"fala":"oi"}']);
     const r = await pedirJson(m, [], (b) => validarPersonagem(b, cena.personagem.estado_inicial), 0.5);
     expect(r.fala).toBe('oi');
     expect(m.pedidos).toBe(2);
@@ -137,7 +137,7 @@ describe('pedirJson', () => {
 });
 
 describe('Sessao (motor fake)', () => {
-  it('ciclo completo: briefing → cena → fim → avaliação → refazer → comparação', async () => {
+  it('ciclo completo: briefing → cena → fim → avaliaçêo → refazer → comparaçêo', async () => {
     const s = new Sessao(cena, 'mulher', motorFake());
     expect(s.fase).toBe('briefing');
     await expect(s.falar('oi')).rejects.toThrow();
@@ -164,7 +164,7 @@ describe('Sessao (motor fake)', () => {
     expect(s.falaDaCorrecao('Marina')).toMatch(/subiu de \d+ para \d+/);
   });
 
-  it('não deixa pausar sem nenhuma fala', async () => {
+  it('nêo deixa pausar sem nenhuma fala', async () => {
     const s = new Sessao(cena, 'mulher', motorFake());
     s.comecar();
     await expect(s.avaliar()).rejects.toThrow(/pelo menos uma vez/);
@@ -180,13 +180,13 @@ describe('Sessao (motor fake)', () => {
     expect(s.acabou).toBe(true);
   });
 
-  it('avaliador falhando duas vezes vira "sem avaliação", sem nota inventada', async () => {
+  it('avaliador falhando duas vezes vira "sem avaliaçêo", sem nota inventada', async () => {
     const m = motorRoteiro(['{"fala":"oi","estado":{"abertura":3,"paciencia":5,"confianca":4}}', 'lixo', 'lixo']);
     const s = new Sessao(cena, 'mulher', m);
     s.comecar();
     await s.falar('oi');
     expect(await s.avaliar()).toBeNull();
-    expect(s.erro).toMatch(/Sem avaliação/);
+    expect(s.erro).toMatch(/Sem avaliaçêo/);
     expect(s.falaDaCorrecao('X')).toMatch(/Pausa/);
   });
 
@@ -204,7 +204,7 @@ describe('métricas', () => {
     expect(contarVicios('né, tipo assim, né')).toEqual({ né: 2, tipo: 1, 'tipo assim': 1 });
     expect(perguntas('Tudo bem? Como você está? Ok.')).toEqual({ total: 2, abertas: 1 });
   });
-  it('proporção de fala e ritmo com voz', () => {
+  it('proporçêo de fala e ritmo com voz', () => {
     const m = metricas([
       { quem: 'voce', texto: 'um dois três quatro', voz: { duracao_s: 2 } },
       { quem: 'personagem', texto: 'cinco seis seis oito' },

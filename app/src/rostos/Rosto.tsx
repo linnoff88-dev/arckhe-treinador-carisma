@@ -1,4 +1,4 @@
-// Rosto ilustrado em SVG: expressão + boca animada (0..1) para sincronizar com a voz.
+// Rosto ilustrado em SVG: expressêo + boca animada (0..1) para sincronizar com a voz.
 import { memo, useId } from 'react';
 import type { Expressao } from '../tipos';
 import { rosto, type ParamRosto } from './catalogo';

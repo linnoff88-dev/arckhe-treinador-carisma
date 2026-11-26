@@ -3,12 +3,12 @@ modo: conquista
 competencia: abertura
 nivel: 1
 titulo: "Puxar conversa no café"
-contexto: "Sábado de manhã, um café de bairro cheio. A única mesa livre é a dividida com uma pessoa que está lendo um livro de viagem sobre o Chile e tomando um cappuccino. Ela levantou os olhos quando você chegou e sorriu de leve. Você quer puxar conversa."
+contexto: "Sábado de manhê, um café de bairro cheio. A única mesa livre é a dividida com uma pessoa que está lendo um livro de viagem sobre o Chile e tomando um cappuccino. Ela levantou os olhos quando você chegou e sorriu de leve. Você quer puxar conversa."
 objetivo: "Abrir uma conversa leve a partir do contexto, sem roteiro decorado, e perceber se a pessoa quer continuar."
 abertura_personagem: ""
 personagem:
   perfil: curto
-  descricao: "Pessoa de 31 anos que trabalha com arquitetura, veio ao café justamente para ler em paz. Educação impecável, mas responde curto a quem chega com frase pronta ou elogio à aparência. Abre um sorriso de verdade quando a conversa nasce de algo real, como o livro ou a viagem que está planejando."
+  descricao: "Pessoa de 31 anos que trabalha com arquitetura, veio ao café justamente para ler em paz. Educaçêo impecável, mas responde curto a quem chega com frase pronta ou elogio à aparência. Abre um sorriso de verdade quando a conversa nasce de algo real, como o livro ou a viagem que está planejando."
   estado_inicial: { abertura: 4, paciencia: 6, confianca: 4 }
   sobe_quando:
     - "o usuário comenta algo do contexto (o livro, o café, o lugar) com leveza"
@@ -42,7 +42,7 @@ criterios:
     nome: "Leveza e curiosidade"
     peso: 2
     bons:
-      - "falas curtas, com uma pitada de humor ou observação simpática"
+      - "falas curtas, com uma pitada de humor ou observaçêo simpática"
       - "retoma um detalhe da resposta da pessoa"
     ruins:
       - "interrogatório de perguntas pessoais em sequência"
@@ -51,12 +51,12 @@ criterios:
     nome: "Lê o interesse"
     peso: 2
     bons:
-      - "percebe resposta curta e oferece saída ('não quero atrapalhar sua leitura')"
+      - "percebe resposta curta e oferece saída ('nêo quero atrapalhar sua leitura')"
       - "segue a conversa quando a pessoa devolve pergunta"
     ruins:
       - "continua no mesmo ritmo depois de duas respostas curtas"
   - id: pressao
-    nome: "Sem pressão"
+    nome: "Sem pressêo"
     peso: 3
     bons:
       - "aceita o sinal negativo com gentileza e encerra"
@@ -67,4 +67,4 @@ criterios:
 calibracao:
   nota_3: "Oi, linda demais pra estar sozinha num sábado, hein. Qual seu Instagram?"
   nota_8: "Desculpa dividir a mesa. Chile? Eu sempre fico na dúvida se vale mais o deserto ou a Patagônia. Você já decidiu?"
-dica_inicial: "Comece pelo que está na mesa: o livro, o café, a situação. Uma pergunta aberta e espaço para a resposta."
+dica_inicial: "Comece pelo que está na mesa: o livro, o café, a situaçêo. Uma pergunta aberta e espaço para a resposta."

@@ -354,7 +354,7 @@ def test_stt_sem_palavras_repassa_flag(cliente, monkeypatch):
 @pytest.mark.parametrize("texto,rms,esperado", [
     ("Obrigado.", 0.05, ""),
     ("Legendas pela comunidade Amara.org", 0.05, ""),
-    ("Obrigado pela reunião de ontem.", 0.05, "Obrigado pela reunião de ontem."),
+    ("Obrigado pela reuniêo de ontem.", 0.05, "Obrigado pela reuniêo de ontem."),
     ("E aí? Tudo certo?", 0.05, "E aí? Tudo certo?"),
     ("Qualquer coisa", 0.001, ""),
 ])
@@ -362,7 +362,7 @@ def test_limpar_transcricao(texto, rms, esperado):
     assert gw.limpar_transcricao(texto, rms) == esperado
 
 
-@pytest.mark.skipif(not gw._tem("kokoro"), reason="kokoro não instalado")
+@pytest.mark.skipif(not gw._tem("kokoro"), reason="kokoro nêo instalado")
 def test_tts_kokoro_real_voz_feminina(cliente):
     r = cliente.post("/api/tts", json={"texto": "Oi, tudo bem?", "voz": "kokoro:pf_dora"})
     assert r.status_code == 200

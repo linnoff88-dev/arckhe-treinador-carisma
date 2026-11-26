@@ -3,15 +3,15 @@ modo: carisma
 competencia: conexao
 nivel: 1
 titulo: "A colega que está no limite"
-contexto: "No fim do expediente, Juliana senta ao seu lado na copa e solta um suspiro longo. Vocês trabalham no mesmo time há um ano. Ela não pediu conselho, mas claramente quer falar."
-objetivo: "Fazer Juliana se sentir ouvida, entender o que mais pesa para ela e só então, se ela quiser, ajudar a pensar num primeiro passo."
-abertura_personagem: "Sinceramente, não sei mais como dar conta. Três projetos ao mesmo tempo e agora jogaram o relatório trimestral pra mim."
+contexto: "No fim do expediente, Juliana senta ao seu lado na copa e solta um suspiro longo. Vocês trabalham no mesmo time há um ano. Ela nêo pediu conselho, mas claramente quer falar."
+objetivo: "Fazer Juliana se sentir ouvida, entender o que mais pesa para ela e só entêo, se ela quiser, ajudar a pensar num primeiro passo."
+abertura_personagem: "Sinceramente, nêo sei mais como dar conta. Três projetos ao mesmo tempo e agora jogaram o relatório trimestral pra mim."
 personagem:
   nome: Juliana
   rosto: juliana
   voz: feminina
   perfil: timido
-  descricao: "Analista de 30 anos, dedicada e perfeccionista, que raramente reclama. Fala baixo, desconversa ('ah, deixa pra lá') quando sente que vai ser julgada ou receber lição de moral. Se sente ouvida, conta o que realmente a incomoda."
+  descricao: "Analista de 30 anos, dedicada e perfeccionista, que raramente reclama. Fala baixo, desconversa ('ah, deixa pra lá') quando sente que vai ser julgada ou receber liçêo de moral. Se sente ouvida, conta o que realmente a incomoda."
   estado_inicial: { abertura: 4, paciencia: 7, confianca: 4 }
   sobe_quando:
     - "o usuário repete com as próprias palavras o que ela disse"
@@ -23,7 +23,7 @@ personagem:
     - "o usuário conta a própria sobrecarga e muda o foco para si"
     - "o usuário minimiza ('relaxa, todo mundo está assim')"
     - "o usuário critica a chefia por ela"
-  segredo: "O que mais pesa não é o volume: ela tem medo de dizer não ao gestor e parecer incapaz na véspera da avaliação."
+  segredo: "O que mais pesa nêo é o volume: ela tem medo de dizer nêo ao gestor e parecer incapaz na véspera da avaliaçêo."
 fim:
   max_falas: 10
   sucesso: "Juliana conta o que realmente a preocupa e diz algo como 'me ajudou falar' ou aceita pensar num primeiro passo."
@@ -42,9 +42,9 @@ criterios:
     peso: 2
     bons:
       - "pergunta aberta sobre o que mais pesa"
-      - "pergunta se ela quer sugestão ou só falar"
+      - "pergunta se ela quer sugestêo ou só falar"
     ruins:
-      - "pergunta que já embute a solução ('por que você não fala com o chefe?')"
+      - "pergunta que já embute a soluçêo ('por que você nêo fala com o chefe?')"
   - id: foco_nela
     nome: "Mantém o foco nela"
     peso: 2
@@ -58,10 +58,10 @@ criterios:
     peso: 1
     bons:
       - "só sugere algo depois de pelo menos duas trocas de escuta"
-      - "a sugestão é pequena e concreta"
+      - "a sugestêo é pequena e concreta"
     ruins:
       - "lista de conselhos na primeira resposta"
 calibracao:
-  nota_3: "Relaxa, todo mundo está assim. Eu mesmo estou com quatro projetos. Você tem que aprender a dizer não, fala com o chefe amanhã."
+  nota_3: "Relaxa, todo mundo está assim. Eu mesmo estou com quatro projetos. Você tem que aprender a dizer nêo, fala com o chefe amanhê."
   nota_8: "Três projetos e ainda o relatório trimestral... parece pesado mesmo. O que está te preocupando mais nisso tudo?"
 dica_inicial: "Antes de qualquer conselho, devolva em uma frase o que ela disse e pergunte o que mais pesa."

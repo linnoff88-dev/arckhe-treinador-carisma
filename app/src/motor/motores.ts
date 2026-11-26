@@ -1,8 +1,8 @@
-// Adaptadores de IA. Edição Local: gateway (ollama | codex | claude | gemini).
-// Edição Nuvem: ollama direto, OpenAI/OpenRouter (chave ou OAuth), Anthropic, WebLLM.
+// Adaptadores de IA. Ediçêo Local: gateway (ollama | codex | claude | gemini).
+// Ediçêo Nuvem: ollama direto, OpenAI/OpenRouter (chave ou OAuth), Anthropic, WebLLM.
 import { type Motor, type Msg, type OpcoesChat, lerLinhas, lerTexto, erroHttp } from './tipos';
 
-/** Edição Local: o gateway na mesma origem decide o motor real. */
+/** Ediçêo Local: o gateway na mesma origem decide o motor real. */
 export function motorGateway(motor: string, modelo?: string, base = ''): Motor {
   const rotulos: Record<string, string> = {
     ollama: `Ollama neste PC${modelo ? ` (${modelo})` : ''}`,
@@ -181,7 +181,7 @@ export function motorWebLLM(modelo: string, progresso?: (txt: string) => void): 
   const carregar = () => {
     if (webllmCache?.modelo === modelo) return webllmCache.motor;
     const motor = (async () => {
-      if (!('gpu' in navigator)) throw new Error('Este navegador não tem WebGPU. Use Chrome/Edge recentes ou outro motor.');
+      if (!('gpu' in navigator)) throw new Error('Este navegador nêo tem WebGPU. Use Chrome/Edge recentes ou outro motor.');
       const lib = await import(/* @vite-ignore */ WEBLLM_CDN);
       return (await lib.CreateMLCEngine(modelo, {
         initProgressCallback: (r: { text: string }) => progresso?.(r.text),

@@ -1,7 +1,7 @@
 // Métricas objetivas de fala (texto e, quando houver, voz).
 import type { Fala } from '../tipos';
 
-const VICIOS = ['né', 'tipo', 'tipo assim', 'então', 'aí', 'sabe', 'hum', 'éé', 'ééé', 'basicamente', 'na verdade'];
+const VICIOS = ['né', 'tipo', 'tipo assim', 'entêo', 'aí', 'sabe', 'hum', 'éé', 'ééé', 'basicamente', 'na verdade'];
 const ABERTAS = /^(como|o que|o quê|por que|porque|qual|quais|quando|onde|me conta|conta|o que você|como você)\b/i;
 
 export function palavras(t: string): string[] {
@@ -36,11 +36,11 @@ export interface Metricas {
   perguntas_abertas: number;
   vicios: Record<string, number>;
   palavras_min: number | null; // só com voz
-  /** segundos, em média, entre o personagem terminar e você começar (só no mãos-livres) */
+  /** segundos, em média, entre o personagem terminar e você começar (só no mêos-livres) */
   tempo_resposta_s: number | null;
   /** vezes que você cortou o personagem */
   interrupcoes: number;
-  /** pausas no meio das suas falas (hesitação) */
+  /** pausas no meio das suas falas (hesitaçêo) */
   pausas: number;
 }
 

@@ -3,7 +3,7 @@ modo: conquista
 competencia: abertura
 nivel: 1
 titulo: "Retomar contato por mensagem"
-contexto: "Há duas semanas, numa festa de aniversário de um amigo, você conversou com uma pessoa sobre trilhas e cerveja artesanal, e vocês se seguiram nas redes. Desde então, nenhuma mensagem. Ela acabou de postar uma foto num mirante. Você vai escrever primeiro."
+contexto: "Há duas semanas, numa festa de aniversário de um amigo, você conversou com uma pessoa sobre trilhas e cerveja artesanal, e vocês se seguiram nas redes. Desde entêo, nenhuma mensagem. Ela acabou de postar uma foto num mirante. Você vai escrever primeiro."
 objetivo: "Escrever uma mensagem curta, pessoal e fácil de responder, que retome algo da conversa da festa, e conduzir a troca sem pressionar."
 abertura_personagem: ""
 personagem:
@@ -55,15 +55,15 @@ criterios:
       - "várias mensagens seguidas"
       - "reclama da demora"
   - id: pressao
-    nome: "Sem pressão"
+    nome: "Sem pressêo"
     peso: 3
     bons:
-      - "não cobra resposta e aceita silêncio"
+      - "nêo cobra resposta e aceita silêncio"
     ruins:
       - "insiste depois de resposta fria ou sem resposta"
       - "elogio invasivo à aparência na foto"
-      - "manipulação ('você me deixou no vácuo')"
+      - "manipulaçêo ('você me deixou no vácuo')"
 calibracao:
-  nota_3: "Oi, sumida! Que gata nessa foto, hein. Por que você nunca me respondeu? Me dá uma atenção aí."
-  nota_8: "Esse mirante é o da trilha do Pico que eu comentei no aniversário do Lucas? Se for, quero saber se a subida final é tão puxada quanto me disseram."
+  nota_3: "Oi, sumida! Que gata nessa foto, hein. Por que você nunca me respondeu? Me dá uma atençêo aí."
+  nota_8: "Esse mirante é o da trilha do Pico que eu comentei no aniversário do Lucas? Se for, quero saber se a subida final é têo puxada quanto me disseram."
 dica_inicial: "Retome um detalhe da festa, ligue ao post e termine com uma pergunta fácil. Uma mensagem só, e espere."

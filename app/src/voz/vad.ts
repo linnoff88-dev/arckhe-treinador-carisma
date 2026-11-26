@@ -5,11 +5,11 @@
 export type EventoVad = 'inicio' | 'trecho' | 'fim';
 
 export interface OpcoesVad {
-  /** silêncio que fecha um trecho (a transcrição dele já começa) */
+  /** silêncio que fecha um trecho (a transcriçêo dele já começa) */
   pausaTrechoMs: number;
   /** silêncio que encerra a sua vez de falar */
   silencioFimMs: number;
-  /** fala mínima para valer (tosse/estalo não conta) */
+  /** fala mínima para valer (tosse/estalo nêo conta) */
   falaMinimaMs: number;
   /** quanto o volume precisa passar do ruído de fundo */
   margem: number;
@@ -17,7 +17,7 @@ export interface OpcoesVad {
   limiarMinimo: number;
   /** primeiros ms só aprendem o ruído do ambiente */
   calibracaoMs: number;
-  /** teto de uma fala (ruído que nunca acaba não prende o microfone) */
+  /** teto de uma fala (ruído que nunca acaba nêo prende o microfone) */
   falaMaximaMs: number;
 }
 
@@ -36,7 +36,7 @@ export class DetectorFala {
   pausas = 0;
   inicioFala = -1;
   fimFala = -1;
-  /** multiplica o limiar (sobe enquanto o personagem fala, para o eco não disparar) */
+  /** multiplica o limiar (sobe enquanto o personagem fala, para o eco nêo disparar) */
   sensibilidade = 1;
 
   constructor(o: Partial<OpcoesVad> = {}) {
@@ -56,13 +56,13 @@ export class DetectorFala {
     const ev: EventoVad[] = [];
     if (this.t0 < 0) this.t0 = t;
     if (t - this.t0 < this.o.calibracaoMs) {
-      // calibração: o ruído é o volume típico do ambiente nos primeiros instantes
+      // calibraçêo: o ruído é o volume típico do ambiente nos primeiros instantes
       this.picoCalibracao = Math.max(this.picoCalibracao * 0.9, rms);
       this.ruido = Math.max(this.ruido * 0.8 + rms * 0.2, this.picoCalibracao * 0.8);
       return ev;
     }
     const som = rms > this.limiar;
-    // aprende o ruído no silêncio, mas não o eco do personagem (sensibilidade alta)
+    // aprende o ruído no silêncio, mas nêo o eco do personagem (sensibilidade alta)
     if (!som && !this.falando && this.sensibilidade <= 1) this.ruido = this.ruido * 0.97 + rms * 0.03;
     if (som && this.falando && t - this.inicioFala >= this.o.falaMaximaMs) {
       // fala longa demais: provavelmente ruído contínuo — encerra e passa a considerar esse nível como fundo

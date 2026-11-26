@@ -3,8 +3,8 @@ modo: carisma
 competencia: situacoes-dificeis
 nivel: 2
 titulo: "Seu colega chega atrasado nas reuniões"
-contexto: "Você coordena a equipe de operações. Pela terceira semana seguida, Marcos entrou na reunião das 9h depois das 9h15 e a pauta teve de ser repetida. Você o chamou para um café rápido depois da reunião de hoje."
-objetivo: "Marcos reconhecer o impacto dos atrasos e combinar com você uma solução concreta, sem a conversa virar briga."
+contexto: "Você coordena a equipe de operações. Pela terceira semana seguida, Marcos entrou na reuniêo das 9h depois das 9h15 e a pauta teve de ser repetida. Você o chamou para um café rápido depois da reuniêo de hoje."
+objetivo: "Marcos reconhecer o impacto dos atrasos e combinar com você uma soluçêo concreta, sem a conversa virar briga."
 abertura_personagem: "Fala. Se é sobre hoje cedo, o trânsito estava um caos, tá?"
 personagem:
   nome: Marcos
@@ -17,20 +17,20 @@ personagem:
     - "o usuário cita uma ocorrência concreta, com dia ou horário, sem adjetivo"
     - "o usuário explica o impacto no time em vez de julgar o caráter dele"
     - "o usuário faz uma pergunta aberta e espera a resposta"
-    - "o usuário propõe construir a solução junto"
+    - "o usuário propõe construir a soluçêo junto"
   desce_quando:
     - "o usuário usa 'sempre', 'nunca' ou 'todo mundo reparou'"
-    - "o usuário dá sermão com mais de três frases seguidas"
-    - "o usuário é irônico ou ameaça com RH ou avaliação"
-    - "o usuário ignora a justificativa dele e repete a acusação"
-  segredo: "Desde o mês passado ele leva o pai à fisioterapia três manhãs por semana e tem vergonha de contar."
+    - "o usuário dá sermêo com mais de três frases seguidas"
+    - "o usuário é irônico ou ameaça com RH ou avaliaçêo"
+    - "o usuário ignora a justificativa dele e repete a acusaçêo"
+  segredo: "Desde o mês passado ele leva o pai à fisioterapia três manhês por semana e tem vergonha de contar."
 fim:
   max_falas: 10
-  sucesso: "Marcos admite o impacto e propõe ou aceita um acordo concreto (horário, aviso prévio ou troca do horário da reunião)."
+  sucesso: "Marcos admite o impacto e propõe ou aceita um acordo concreto (horário, aviso prévio ou troca do horário da reuniêo)."
   fracasso: "Marcos encerra a conversa irritado ou só concorda da boca para fora sem nenhum compromisso."
 criterios:
   - id: abertura_fato
-    nome: "Abre com o fato, não com o rótulo"
+    nome: "Abre com o fato, nêo com o rótulo"
     peso: 3
     bons:
       - "cita datas, horários ou número de vezes (ex.: 'nas três últimas segundas')"
@@ -42,29 +42,29 @@ criterios:
     nome: "Mostra o impacto no time"
     peso: 2
     bons:
-      - "diz a consequência concreta (pauta repetida, decisão adiada, cliente esperando)"
+      - "diz a consequência concreta (pauta repetida, decisêo adiada, cliente esperando)"
     ruins:
       - "fala só do próprio incômodo ('isso me irrita')"
-      - "não menciona consequência nenhuma"
+      - "nêo menciona consequência nenhuma"
   - id: pergunta
     nome: "Pergunta antes de propor"
     peso: 2
     bons:
-      - "faz pergunta aberta ('o que está acontecendo?', 'como está sua manhã?')"
+      - "faz pergunta aberta ('o que está acontecendo?', 'como está sua manhê?')"
       - "retoma a resposta dele antes de seguir"
     ruins:
       - "pergunta retórica ('você acha isso normal?')"
-      - "propõe a solução sem ouvir"
+      - "propõe a soluçêo sem ouvir"
   - id: proposta
     nome: "Fecha com acordo concreto"
     peso: 2
     bons:
       - "propõe um próximo passo verificável (horário, aviso por mensagem, data para revisar)"
-      - "convida Marcos a sugerir a solução"
+      - "convida Marcos a sugerir a soluçêo"
     ruins:
-      - "termina com 'então melhora aí'"
-      - "impõe punição sem combinar nada"
+      - "termina com 'entêo melhora aí'"
+      - "impõe puniçêo sem combinar nada"
 calibracao:
   nota_3: "Marcos, você é muito irresponsável, todo mundo já reparou que você nunca chega na hora."
-  nota_8: "Marcos, nas três últimas segundas você entrou depois das 9h15 e a gente repetiu a pauta. Está acontecendo alguma coisa de manhã? Como a gente resolve isso juntos?"
-dica_inicial: "Comece com um fato com data e número, sem adjetivo. Depois pergunte e só então proponha."
+  nota_8: "Marcos, nas três últimas segundas você entrou depois das 9h15 e a gente repetiu a pauta. Está acontecendo alguma coisa de manhê? Como a gente resolve isso juntos?"
+dica_inicial: "Comece com um fato com data e número, sem adjetivo. Depois pergunte e só entêo proponha."

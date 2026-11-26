@@ -1,4 +1,4 @@
-// Fase 2: streaming da fala, VAD, interrupção, pausa automática, métricas de voz e escolha de voz.
+// Fase 2: streaming da fala, VAD, interrupçêo, pausa automática, métricas de voz e escolha de voz.
 import { describe, expect, it } from 'vitest';
 import { cenaPorId } from '../cenas/cenas';
 import { motorFake } from '../motor/fake';
@@ -48,18 +48,18 @@ describe('LeitorFala (JSON chegando aos pedaços)', () => {
     }
   });
   it('decodifica escapes, inclusive cortados no meio', () => {
-    const json = JSON.stringify({ fala: 'Ele disse "não" \\ e saiu.\nTchau ✓' });
+    const json = JSON.stringify({ fala: 'Ele disse "nêo" \\ e saiu.\nTchau ✓' });
     const l = new LeitorFala();
     let txt = '';
     for (const c of json) txt += l.adicionar(c);
-    expect(txt).toBe('Ele disse "não" \\ e saiu. Tchau ✓');
+    expect(txt).toBe('Ele disse "nêo" \\ e saiu. Tchau ✓');
     const u = new LeitorFala();
     const ascii = '{"fala":"Ol\\u00e1, tudo bem?"}';
     let t2 = '';
     for (const c of ascii) t2 += u.adicionar(c);
     expect(t2).toBe('Olá, tudo bem?');
   });
-  it('não entrega nada antes de achar o campo "fala"', () => {
+  it('nêo entrega nada antes de achar o campo "fala"', () => {
     const l = new LeitorFala();
     expect(l.adicionar('{"estado": {"abertura": 3}, ')).toBe('');
     expect(l.adicionar('"fala": "Oi')).toBe('Oi');
@@ -69,17 +69,17 @@ describe('LeitorFala (JSON chegando aos pedaços)', () => {
 describe('DivisorFrases', () => {
   it('corta em fim de frase e devolve o resto no fechamento', () => {
     const d = new DivisorFrases();
-    const saida = [...d.adicionar('Tá bom. Mas por quê? Eu '), ...d.adicionar('não entendi'), ...d.fechar()];
-    expect(saida).toEqual(['Tá bom.', 'Mas por quê?', 'Eu não entendi']);
+    const saida = [...d.adicionar('Tá bom. Mas por quê? Eu '), ...d.adicionar('nêo entendi'), ...d.fechar()];
+    expect(saida).toEqual(['Tá bom.', 'Mas por quê?', 'Eu nêo entendi']);
   });
-  it('a primeira frase longa pode sair na vírgula; as outras não', () => {
+  it('a primeira frase longa pode sair na vírgula; as outras nêo', () => {
     const d = new DivisorFrases(28);
     const a = d.adicionar('Olha, eu entendo o seu lado da história, mas ');
     expect(a).toEqual(['Olha, eu entendo o seu lado da história,']);
-    expect(d.adicionar('o prazo é amanhã, e não dá, ')).toEqual([]);
-    expect(d.fechar()).toEqual(['mas o prazo é amanhã, e não dá,']);
+    expect(d.adicionar('o prazo é amanhê, e nêo dá, ')).toEqual([]);
+    expect(d.fechar()).toEqual(['mas o prazo é amanhê, e nêo dá,']);
   });
-  it('frase curta sem pontuação fica para o fechamento', () => {
+  it('frase curta sem pontuaçêo fica para o fechamento', () => {
     const d = new DivisorFrases();
     expect(d.adicionar('Oi, tudo')).toEqual([]);
     expect(d.fechar()).toEqual(['Oi, tudo']);
@@ -87,7 +87,7 @@ describe('DivisorFrases', () => {
 });
 
 describe('VAD por energia', () => {
-  /** Roda o detector num roteiro de [rms, duração ms] em quadros de 20 ms. */
+  /** Roda o detector num roteiro de [rms, duraçêo ms] em quadros de 20 ms. */
   const relogio = new WeakMap<DetectorFala, number>();
   function rodar(roteiro: [number, number][], d = new DetectorFala()) {
     const ev: [string, number][] = [];
@@ -114,7 +114,7 @@ describe('VAD por energia', () => {
     expect(fim - d.fimFala).toBeGreaterThanOrEqual(600);
     expect(fim - d.fimFala).toBeLessThan(640);
   });
-  it('estalo curto não conta como fala', () => {
+  it('estalo curto nêo conta como fala', () => {
     const { ev } = rodar([
       [0.005, 300],
       [0.3, 60],
@@ -122,7 +122,7 @@ describe('VAD por energia', () => {
     ]);
     expect(ev).toEqual([]);
   });
-  it('ruído de fundo constante não dispara; limiar acompanha o ruído', () => {
+  it('ruído de fundo constante nêo dispara; limiar acompanha o ruído', () => {
     const { ev, d } = rodar([[0.03, 3000]]);
     expect(ev).toEqual([]);
     expect(d.limiar).toBeGreaterThan(0.03);
@@ -158,7 +158,7 @@ describe('áudio do microfone', () => {
 });
 
 describe('Sessao em streaming', () => {
-  it('cada frase sai antes do fim do JSON e a fala completa entra na transcrição', async () => {
+  it('cada frase sai antes do fim do JSON e a fala completa entra na transcriçêo', async () => {
     const s = new Sessao(cena, 'mulher', motorPedacos([RESP('Tá. Mas isso já aconteceu antes. O que muda agora?')], 4));
     s.comecar();
     const frases: string[] = [];
@@ -167,9 +167,9 @@ describe('Sessao em streaming', () => {
     expect(saida?.fala).toBe('Tá. Mas isso já aconteceu antes. O que muda agora?');
     expect(s.atual.falas.at(-1)).toMatchObject({ quem: 'personagem', texto: saida?.fala });
   });
-  it('interrupção no meio: guarda só o que foi dito, marcado como interrompido', async () => {
+  it('interrupçêo no meio: guarda só o que foi dito, marcado como interrompido', async () => {
     const ctrl = new AbortController();
-    const s = new Sessao(cena, 'mulher', motorPedacos([RESP('Primeira frase aqui. Segunda frase que não vai sair.')], 3));
+    const s = new Sessao(cena, 'mulher', motorPedacos([RESP('Primeira frase aqui. Segunda frase que nêo vai sair.')], 3));
     s.comecar();
     const saida = await s.falarStream('Oi', undefined, (f) => f.startsWith('Primeira') && ctrl.abort(), ctrl.signal);
     expect(saida).toBeNull();
@@ -178,7 +178,7 @@ describe('Sessao em streaming', () => {
     expect(transcricao(s.atual.falas, 'Bruno')).toContain('[o USUÁRIO interrompeu esta fala]');
   });
   it('JSON inválido sem nenhuma frase: cai para uma tentativa normal', async () => {
-    const m = motorPedacos(['isto não é json', RESP('Tudo bem, pode falar.')]);
+    const m = motorPedacos(['isto nêo é json', RESP('Tudo bem, pode falar.')]);
     const s = new Sessao(cena, 'mulher', m);
     s.comecar();
     const frases: string[] = [];
@@ -207,7 +207,7 @@ describe('pausa automática', () => {
     await s.falarStream('Tanto faz, cala a boca.', undefined, () => {});
     expect(s.alertaPausa()).toMatch(/paciência/);
   });
-  it('queda forte de conexão numa fala só também pausa', async () => {
+  it('queda forte de conexêo numa fala só também pausa', async () => {
     const alto = RESP('Legal!', { estado: { abertura: 9, paciencia: 9, confianca: 9 } });
     const baixo = RESP('Hum.', { estado: { abertura: 4, paciencia: 6, confianca: 4 } });
     const s = new Sessao(cena, 'mulher', motorPedacos([alto, baixo]));
@@ -215,9 +215,9 @@ describe('pausa automática', () => {
     await s.falarStream('a', undefined, () => {});
     expect(s.alertaPausa()).toBeNull();
     await s.falarStream('b', undefined, () => {});
-    expect(s.alertaPausa()).toMatch(/conexão caiu \d+ pontos/);
+    expect(s.alertaPausa()).toMatch(/conexêo caiu \d+ pontos/);
   });
-  it('não pausa sozinho depois que a cena já acabou', async () => {
+  it('nêo pausa sozinho depois que a cena já acabou', async () => {
     const s = new Sessao(cena, 'mulher', motorPedacos([RESP('Chega.', { estado: { abertura: 1, paciencia: 1, confianca: 1 }, fim: true, resultado: 'fracasso' })]));
     s.comecar();
     await s.falarStream('x', undefined, () => {});
@@ -225,7 +225,7 @@ describe('pausa automática', () => {
   });
 });
 
-describe('métricas de voz (mãos-livres)', () => {
+describe('métricas de voz (mêos-livres)', () => {
   it('tempo para responder, pausas e interrupções', () => {
     const falas: Fala[] = [
       { quem: 'personagem', texto: 'Oi.', interrompida: true },

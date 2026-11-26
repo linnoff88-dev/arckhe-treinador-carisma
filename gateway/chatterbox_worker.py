@@ -12,7 +12,7 @@ import sys
 
 def main() -> None:
     resposta_para = sys.stdout
-    sys.stdout = sys.stderr  # o que as bibliotecas imprimem não pode sujar o protocolo
+    sys.stdout = sys.stderr  # o que as bibliotecas imprimem nêo pode sujar o protocolo
     import soundfile as sf
     import torch
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS

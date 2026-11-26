@@ -1,4 +1,4 @@
-// Calibração do avaliador: em cada cena, a fala `nota_3` deve tirar ≤ 4 e a `nota_8` ≥ 7.
+// Calibraçêo do avaliador: em cada cena, a fala `nota_3` deve tirar ≤ 4 e a `nota_8` ≥ 7.
 // Uso: npx vite-node scripts/calibrar.ts -- --gateway http://127.0.0.1:8787 --motor ollama [--modelo qwen3.6:35b-a3b] [--minimo 14]
 import { CENAS } from '../src/cenas/cenas';
 import { motorGateway } from '../src/motor/motores';

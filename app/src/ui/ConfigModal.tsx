@@ -31,7 +31,7 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
         .then(setModelosOl)
         .catch(() => {
           setModelosOl([]);
-          setMsg(`Não achei o Ollama em ${c.ollamaUrl}. Ele está aberto? Para esta página acessar, rode com OLLAMA_ORIGINS="${location.origin}".`);
+          setMsg(`Nêo achei o Ollama em ${c.ollamaUrl}. Ele está aberto? Para esta página acessar, rode com OLLAMA_ORIGINS="${location.origin}".`);
         });
   }, [c.tipo, c.gatewayMotor, c.ollamaUrl, saude]);
 
@@ -41,13 +41,13 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
   };
 
   const opcoes: { t: TipoMotor; nome: string; desc: string; so?: 'local' | 'nuvem' }[] = [
-    ...(local ? [{ t: 'gateway' as TipoMotor, nome: 'Neste PC (Edição Local)', desc: 'Ollama ou sua assinatura Codex / Claude / Gemini, pelo servidor local.' }] : []),
+    ...(local ? [{ t: 'gateway' as TipoMotor, nome: 'Neste PC (Ediçêo Local)', desc: 'Ollama ou sua assinatura Codex / Claude / Gemini, pelo servidor local.' }] : []),
     { t: 'ollama-direto', nome: 'Ollama direto', desc: 'Página aberta na internet falando com o Ollama do seu PC.' },
     { t: 'webllm', nome: 'No navegador (grátis)', desc: 'Modelo pequeno baixado uma vez e rodado na sua placa de vídeo (WebGPU). Sem conta, sem API.' },
     { t: 'openrouter', nome: 'OpenRouter (sua conta)', desc: 'Entre com sua conta e use seus créditos. Muitos modelos.' },
     { t: 'openai', nome: 'OpenAI (sua chave)', desc: 'Chave fica só neste navegador.' },
     { t: 'anthropic', nome: 'Anthropic (sua chave)', desc: 'Chave fica só neste navegador.' },
-    { t: 'fake', nome: 'Demonstração', desc: 'Respostas simuladas, para conhecer o app sem IA.' },
+    { t: 'fake', nome: 'Demonstraçêo', desc: 'Respostas simuladas, para conhecer o app sem IA.' },
   ];
 
   return (
@@ -60,7 +60,7 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
           </button>
         </div>
         <p className="dica">
-          Edição: <b>{local ? `Local (servidor neste PC, v${saude?.versao})` : 'Nuvem (sem servidor local)'}</b>. Para a Edição Local, rode{' '}
+          Ediçêo: <b>{local ? `Local (servidor neste PC, v${saude?.versao})` : 'Nuvem (sem servidor local)'}</b>. Para a Ediçêo Local, rode{' '}
           <code>deploy/iniciar.sh</code> e abra o endereço que ele mostrar.
         </p>
         <div className="opcoes-motor">
@@ -83,7 +83,7 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
                   <button key={m.id} className={`opcao-motor ${c.gatewayMotor === m.id ? 'ativo' : ''}`} disabled={!ok} onClick={() => setC({ ...c, gatewayMotor: m.id, modelo: '' })}>
                     <span>
                       <b>
-                        {m.nome} {ok ? '✓' : '— não encontrado'}
+                        {m.nome} {ok ? '✓' : '— nêo encontrado'}
                       </b>
                       <small>{m.desc}</small>
                     </span>
@@ -96,8 +96,8 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
             )}
             {c.gatewayMotor !== 'ollama' && (
               <div className="campo">
-                <label>Modelo (opcional — vazio usa o padrão da sua CLI)</label>
-                <input value={c.modelo} onChange={(e) => setC({ ...c, modelo: e.target.value })} placeholder="padrão da CLI" />
+                <label>Modelo (opcional — vazio usa o padrêo da sua CLI)</label>
+                <input value={c.modelo} onChange={(e) => setC({ ...c, modelo: e.target.value })} placeholder="padrêo da CLI" />
                 <span className="aviso">Pela assinatura cada resposta leva alguns segundos. Para conversa por voz mais fluida, use o Ollama.</span>
               </div>
             )}
@@ -164,7 +164,7 @@ export function ConfigModal({ config, saude, aoSalvar, aoFechar }: Props) {
           </label>
           <label className="linha">
             <input type="checkbox" style={{ width: 'auto' }} checked={c.maosLivres} onChange={(e) => setC({ ...c, maosLivres: e.target.checked })} />
-            Conversa contínua (microfone aberto, sem botão)
+            Conversa contínua (microfone aberto, sem botêo)
           </label>
           <label className="linha">
             <input type="checkbox" style={{ width: 'auto' }} checked={c.pausaAuto} onChange={(e) => setC({ ...c, pausaAuto: e.target.checked })} />
@@ -225,7 +225,7 @@ function Modelo({ valor, lista, aoMudar }: { valor: string; lista: string[]; aoM
           <option key={m}>{m}</option>
         ))}
       </select>
-      <span className="dica">Sugestão: um modelo de 8B ou mais (ex.: qwen3, llama3.1). Modelos muito pequenos interpretam pior.</span>
+      <span className="dica">Sugestêo: um modelo de 8B ou mais (ex.: qwen3, llama3.1). Modelos muito pequenos interpretam pior.</span>
     </div>
   );
 }

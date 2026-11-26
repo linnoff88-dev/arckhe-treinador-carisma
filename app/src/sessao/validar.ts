@@ -1,4 +1,4 @@
-// Parse robusto de JSON vindo de modelo + validação das saídas do personagem e do avaliador.
+// Parse robusto de JSON vindo de modelo + validaçêo das saídas do personagem e do avaliador.
 import type { Avaliacao, Cena, EstadoPersonagem, Expressao, SaidaPersonagem } from '../tipos';
 
 export function extrairJson(texto: string): unknown {
@@ -44,12 +44,12 @@ export function expressaoDoEstado(e: EstadoPersonagem): Expressao {
   return 'neutro';
 }
 
-/** Conexão 0-100 para o termômetro. */
+/** Conexêo 0-100 para o termômetro. */
 export function conexao(e: EstadoPersonagem): number {
   return Math.round(((e.abertura * 0.45 + e.confianca * 0.35 + e.paciencia * 0.2) / 10) * 100);
 }
 
-const SEM_EVIDENCIA = /^(n[ãa]o apareceu|nenhuma|-|n\/a)?$/i;
+const SEM_EVIDENCIA = /^(n[êa]o apareceu|nenhuma|-|n\/a)?$/i;
 
 export function validarAvaliacao(bruto: unknown, cena: Cena): Avaliacao {
   const d = (bruto ?? {}) as Record<string, unknown>;
@@ -74,13 +74,13 @@ export function validarAvaliacao(bruto: unknown, cena: Cena): Avaliacao {
     if (!(c.id in notasIn)) throw new Error(`critério "${c.id}" sem nota`);
     const nota = lim(notasIn[c.id], 0);
     const ev = typeof evidIn[c.id] === 'string' ? (evidIn[c.id] as string).trim() : '';
-    // Nota alta sem fala citada não vale: vira descartada. "não apareceu" só é aceito com nota baixa.
+    // Nota alta sem fala citada nêo vale: vira descartada. "nêo apareceu" só é aceito com nota baixa.
     if ((!ev || SEM_EVIDENCIA.test(ev)) && nota > 4) {
       descartados.push(c.id);
       continue;
     }
     notas[c.id] = nota;
-    evidencias[c.id] = ev || 'não apareceu';
+    evidencias[c.id] = ev || 'nêo apareceu';
     soma += nota * c.peso;
     pesos += c.peso;
   }

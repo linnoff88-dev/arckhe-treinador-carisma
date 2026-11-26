@@ -3,7 +3,7 @@ modo: carisma
 competencia: voz-clareza
 nivel: 2
 titulo: "Contar à cliente que o projeto vai atrasar"
-contexto: "O novo portal de pedidos da cliente estava prometido para o dia 15. A integração com o sistema de estoque dela falhou nos testes e a nova data realista é dia 29. Beatriz, a gerente do projeto do lado da cliente, atende sua ligação."
+contexto: "O novo portal de pedidos da cliente estava prometido para o dia 15. A integraçêo com o sistema de estoque dela falhou nos testes e a nova data realista é dia 29. Beatriz, a gerente do projeto do lado da cliente, atende sua ligaçêo."
 objetivo: "Comunicar o atraso nas primeiras frases, com causa, nova data e plano, sem rodeios e sem jogar a culpa na cliente."
 abertura_personagem: "Oi, tudo bem? Estava justamente esperando notícias do portal. Como estamos para o dia 15?"
 personagem:
@@ -17,9 +17,9 @@ personagem:
     - "o usuário diz que vai atrasar logo na primeira ou segunda frase"
     - "o usuário dá a nova data exata e a causa em uma frase"
     - "o usuário apresenta o que já está sendo feito e quando dará notícia de novo"
-    - "o usuário assume a responsabilidade pela previsão errada"
+    - "o usuário assume a responsabilidade pela previsêo errada"
   desce_quando:
-    - "o usuário enrola antes de dar a notícia ('então, assim, tivemos uns desafios')"
+    - "o usuário enrola antes de dar a notícia ('entêo, assim, tivemos uns desafios')"
     - "o usuário usa termo técnico sem explicar"
     - "o usuário culpa o sistema ou a equipe da cliente"
     - "o usuário dá data vaga ('umas duas semanas', 'logo')"
@@ -41,7 +41,7 @@ criterios:
     peso: 3
     bons:
       - "dá a nova data com dia"
-      - "explica a causa em uma frase sem jargão"
+      - "explica a causa em uma frase sem jargêo"
     ruins:
       - "prazo vago ('umas semanas', 'em breve')"
       - "sigla ou termo técnico sem explicar"
@@ -49,7 +49,7 @@ criterios:
     nome: "Assume sem culpar"
     peso: 2
     bons:
-      - "usa 'nós erramos a previsão' ou 'eu deveria ter avisado antes'"
+      - "usa 'nós erramos a previsêo' ou 'eu deveria ter avisado antes'"
     ruins:
       - "culpa o sistema ou o time da cliente"
       - "minimiza ('nada demais')"
@@ -62,6 +62,6 @@ criterios:
     ruins:
       - "termina sem plano nem próxima data"
 calibracao:
-  nota_3: "Então, assim, a gente teve uns desafios técnicos com o middleware do lado de vocês, aquela API de vocês é bem complicada, mas logo, logo sai, umas duas semaninhas no máximo."
-  nota_8: "Beatriz, vai atrasar: a nova data é dia 29. A integração com o estoque falhou nos testes e nós erramos a previsão. Já temos duas pessoas só nisso e te mando um status toda sexta. Se ajudar, no dia 20 consigo te mostrar o portal funcionando com pedidos de teste."
+  nota_3: "Entêo, assim, a gente teve uns desafios técnicos com o middleware do lado de vocês, aquela API de vocês é bem complicada, mas logo, logo sai, umas duas semaninhas no máximo."
+  nota_8: "Beatriz, vai atrasar: a nova data é dia 29. A integraçêo com o estoque falhou nos testes e nós erramos a previsêo. Já temos duas pessoas só nisso e te mando um status toda sexta. Se ajudar, no dia 20 consigo te mostrar o portal funcionando com pedidos de teste."
 dica_inicial: "Dê a notícia nas duas primeiras frases, com nova data exata, causa em linguagem simples e o plano."
