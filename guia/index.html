@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treinador de Carisma — ensaie conversas com IA</title>
 <meta name="description" content="Treinador de Carisma: converse com um treinador de IA, ensaie cenas reais e receba uma correçêo por vez. Modos Carisma e Conquista. Roda no navegador ou no seu PC (Ollama ou assinatura Codex/Claude/Gemini). Código aberto MIT.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -120,7 +121,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/treinador-carisma" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-treinador-carisma" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -134,10 +135,10 @@
       <div class="cta">
         <a class="btn" href="../treinar/">Abrir o treinador</a>
         <a class="btn ghost" href="#guia">Ver o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/treinador-carisma" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-treinador-carisma" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner do Treinador de Carisma: Carisma nêo se assiste, se ensaia"></figure>
+    <figure><img src="../capa/capa.png" alt="Banner do Treinador de Carisma: Carisma nêo se assiste, se ensaia"></figure>
   </div>
 </header>
 
@@ -150,7 +151,7 @@
   <span class="chip">O que é</span>
   <h2>Um ensaio de verdade, nêo mais uma aula</h2>
   <p class="sub">Assistir a vídeos sobre carisma nêo muda como você fala. O que muda é praticar, receber retorno e repetir, e é isso que o app faz.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Cenas reais, uma correçêo, refazer e comparar, voz ou texto, Carisma e Conquista, local ou nuvem" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Cenas reais, uma correçêo, refazer e comparar, voz ou texto, Carisma e Conquista, local ou nuvem" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🎭 Personagens com vontade própria</h3><p>Cada cena tem uma pessoa com humor, pressa e um estado escondido (abertura, paciência, confiança). Ela pode se fechar, se irritar ou dizer nêo, e um termômetro mostra a conexêo subindo ou caindo.</p></div>
     <div class="card"><h3>🎯 Uma correçêo por vez</h3><p>O avaliador dá nota a cada critério da cena e cita a fala que justifica cada nota. Depois escolhe uma única coisa para você mudar na próxima tentativa.</p></div>
@@ -214,9 +215,9 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Abra o app</h3>
     <p>Pela internet, abra o link abaixo. Para conhecer sem IA, o modo "Demonstraçêo" responde com falas simuladas.</p>
-<pre><span class="s">https://linnoff88-dev.github.io/arckhe-/treinar/</span></pre>
+<pre><span class="s">https://linnoff88-dev.github.io/arckhe-treinador-carisma/arckhe-/treinar/</span></pre>
     <p>No seu PC (Ediçêo Local):</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/treinador-carisma</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-treinador-carisma</span>
 <span class="k">cd</span> treinador-carisma
 <span class="k">deploy/iniciar.sh</span>          <span class="c"># abre em http://127.0.0.1:8787</span>
 <span class="k">TC_PORTA=8790 deploy/iniciar.sh</span>   <span class="c"># se a 8787 estiver ocupada</span></pre>
@@ -226,7 +227,7 @@
     <h3>Escolha onde a IA roda</h3>
     <p>No ⚙ do topo. Na Ediçêo Local, o app detecta sozinho o Ollama e as assinaturas logadas e mostra o que está pronto. Na Nuvem, escolha o modelo no navegador, entre com a sua conta OpenRouter ou cole a sua chave.</p>
 <pre><span class="c"># Ollama direto a partir da página na internet: libere a origem</span>
-<span class="k">OLLAMA_ORIGINS</span>=<span class="s">https://linnoff88-dev.github.io</span> ollama serve</pre>
+<span class="k">OLLAMA_ORIGINS</span>=<span class="s">https://linnoff88-dev.github.io/arckhe-treinador-carisma</span> ollama serve</pre>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
@@ -273,7 +274,7 @@
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Até conversar com um avatar em tempo real</h2>
-  <p class="sub">Cada fase sai nas duas edições ao mesmo tempo. O plano completo está no <a href="https://github.com/linnoff88-dev/treinador-carisma/blob/main/PLANO.md">PLANO.md</a>.</p>
+  <p class="sub">Cada fase sai nas duas edições ao mesmo tempo. O plano completo está no <a href="https://github.com/linnoff88-dev/arckhe-treinador-carisma/blob/main/PLANO.md">PLANO.md</a>.</p>
   <div class="phase"><div class="tag">Fase 1 ✓</div><div class="d"><strong>Base completa (v1.0.0)</strong><span>Os dois modos, os 4 treinadores, 16 cenas, avaliador calibrado, texto e voz em turnos, Ediçêo Nuvem e Ediçêo Local.</span></div></div>
   <div class="phase"><div class="tag">Fase 2 ✓</div><div class="d"><strong>Conversa natural (v1.1.0)</strong><span>Conversa contínua sem botêo, resposta falada frase a frase enquanto a IA ainda escreve, interrupçêo falando por cima (Ediçêo Local), pausa automática quando a conversa desanda, voz feminina local (Kokoro) e métricas de tempo de resposta, pausas e interrupções. Medido no Ollama local: cerca de 1,3 s do fim da sua fala à voz do personagem, sem contar o instante de silêncio que marca o fim da sua vez.</span></div></div>
   <div class="phase"><div class="tag">Fase 3 · roadmap</div><div class="d"><strong>Rosto</strong><span>Dos rostos ilustrados atuais para um avatar 3D com a boca sincronizada à fala.</span></div></div>
@@ -284,7 +285,7 @@
   <div class="wrap">
     <div class="pill">React + Vite</div><div class="pill">FastAPI</div><div class="pill">Ollama · Codex · Claude · Gemini</div><div class="pill">Whisper + Kokoro + Piper</div><div class="pill">MIT</div>
     <p style="margin-top:18px">Treinador de Carisma · código aberto, copie e ajuste à vontade ·
-      <a href="https://github.com/linnoff88-dev/treinador-carisma">linnoff88-dev/treinador-carisma</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-treinador-carisma">linnoff88-dev/treinador-carisma</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

@@ -55,7 +55,7 @@ def whisper_modelo() -> str:
 
 def vozes_dir() -> Path:
     """WAVs de referência do chatterbox (um por treinador: <id>.wav). Nenhum vem no repositório."""
-    return Path(os.environ.get("TC_VOZES_DIR", str(Path.home() / ".local/share/treinador-carisma/vozes"))).expanduser()
+    return Path(os.environ.get("TC_VOZES_DIR", str(Path.home() / ".local/share/arckhe-treinador-carisma/vozes"))).expanduser()
 
 
 def chatterbox_py() -> Optional[str]:

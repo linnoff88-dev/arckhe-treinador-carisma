@@ -152,7 +152,7 @@ a {
 }
 .btn.principal {
   background: linear-gradient(180deg, var(--ambar-2), var(--acento));
-  color: #1a1206;
+  color: #0a0a14;
   border: none;
   box-shadow: 0 6px 24px rgba(245, 165, 36, 0.28);
 }

@@ -288,7 +288,7 @@ Versêo do pacote: `vX.XX.YY` (minor incrementa XX e mantém YY; só o major zer
 ## 7. Estrutura do repositório
 
 ```
-treinador-carisma/
+arckhe-treinador-carisma/
 ├── PLANO.md · CLAUDE.md · CHANGELOG.md · FALHAS.md
 ├── app/                        ← núcleo (front TS), roda nas duas edições
 │   └── src/{sessao,papeis,cenas,metricas,ui,dados,portas}/
