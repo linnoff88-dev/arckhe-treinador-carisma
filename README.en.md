@@ -1,6 +1,6 @@
 # Charisma Coach
 
-[![Charisma Coach](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/en/)
+[![Charisma Coach](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/)](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

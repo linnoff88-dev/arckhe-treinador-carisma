@@ -1,6 +1,6 @@
 # Entrenador de Carisma
 
-[![Entrenador de Carisma](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/es/)
+[![Entrenador de Carisma](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/)](https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
