@@ -14,7 +14,7 @@ https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/en/
 
 > The app interface is in Portuguese for now.
 
-**Use it now (Cloud Edition):** https://linnoff88-dev.github.io/arckhe-treinador-carisma/arckhe-/treinar/
+**Use it now (Cloud Edition):** https://linnoff88-dev.github.io/arckhe-treinador-carisma/treinar/
 **Guide:** https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/en/
 
 ## Two editions, one core

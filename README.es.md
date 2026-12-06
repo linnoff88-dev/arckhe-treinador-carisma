@@ -14,7 +14,7 @@ https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/es/
 
 > La interfaz de la app está en portugués por ahora.
 
-**Usar ahora (Edición Nube):** https://linnoff88-dev.github.io/arckhe-treinador-carisma/arckhe-/treinar/
+**Usar ahora (Edición Nube):** https://linnoff88-dev.github.io/arckhe-treinador-carisma/treinar/
 **Guía:** https://linnoff88-dev.github.io/arckhe-treinador-carisma/guia/es/
 
 ## Dos ediciones, un núcleo
